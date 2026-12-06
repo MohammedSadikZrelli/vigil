@@ -53,7 +53,7 @@ OUT = ROOT / "videos"
 B = f"http://127.0.0.1:{PORT}"
 REVIEWER = "Mme Expert-Comptable"
 PITCH = "Vigil prepares, challenges and protects. The accountant decides."
-REPO = "Repository: [REPOSITORY LINK]"
+REPO = "github.com/MohammedSadikZrelli/vigil"
 MARKERS = [str(Path.home()), Path.home().name, "C:\\\\Users", "C:\\Users"]
 ORDER = {"title": 0, "B": 1, "A": 2, "end": 3}      # presentation order of the recorded groups
 
