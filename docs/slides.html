@@ -218,14 +218,29 @@ body.hp #help{display:flex}
 <body>
 <div id="stage">
 
+<!-- 0 intro -->
+<section class="slide" data-sec="10" data-title="Introduction">
+  <div style="height:100%;display:flex;flex-direction:column;justify-content:center">
+    <div class="kicker">Insight 2.0 hackathon · AI agents for accounting</div>
+    <h1 style="font-size:120px;line-height:1.05;margin:0 0 32px">The Endless City</h1>
+    <p class="lead" style="font-size:40px;max-width:1400px;margin:0 0 56px">Our answer to the Insight 2.0 challenge: an AI agent that works inside an accounting firm, under the accountant's control</p>
+    <ul style="font-size:30px;line-height:1.6;margin:0;padding-left:1.2em;max-width:1500px">
+      <li>Every client, invoice and figure in this presentation is fictitious</li>
+      <li>The demo is live, on this laptop, with open models run locally (Ollama)</li>
+      <li>Open source under the MIT license: github.com/MohammedSadikZrelli/vigil</li>
+    </ul>
+  </div>
+  <aside class="notes">Good morning, members of the jury. We are The Endless City, and this is our project for the Insight 2.0 hackathon. Three notes before we start: all the data you will see is fictitious, the demo is live on this laptop, and the code is open source.</aside>
+</section>
+
 <!-- 1 -->
-<section class="slide s1" data-sec="15" data-title="Vigil">
+<section class="slide s1" data-sec="10" data-title="Vigil">
   <div class="kicker">Insight 2.0 · AI agents for accounting</div>
   <div class="wm">Vigil</div>
   <h1>An AI back-office that prepares the client's VAT file. <em>The accountant decides.</em></h1>
   <div class="team">The Endless City</div>
   <div class="win shot mv" style="--d:.45s"><img class="s1img" src="img/case.png" alt="Vigil cockpit, request A ready for review"></div>
-  <aside class="notes">Good morning, we are The Endless City. This is Vigil, an AI back-office that runs inside an accounting firm: it prepares the client's file, challenges its own work and protects the client's data. The accountant decides.</aside>
+  <aside class="notes">This is Vigil, an AI back-office that runs inside an accounting firm: it prepares the client's file, challenges its own work and protects the client's data. The accountant decides.</aside>
 </section>
 
 <!-- 2 -->
@@ -287,7 +302,7 @@ body.hp #help{display:flex}
 </section>
 
 <!-- 4 features -->
-<section class="slide s5f" data-sec="45" data-title="Two screens">
+<section class="slide s5f" data-sec="40" data-title="Two screens">
   <div class="kicker">What the firm gets</div>
   <div class="cols" style="grid-template-columns:400px 1fr;gap:80px">
     <div class="phone shot"><img src="img/portal.png" alt="The client space on a phone: requests, documents expected, signed replies"></div>
