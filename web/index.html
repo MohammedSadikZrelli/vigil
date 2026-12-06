@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigil — bureau de révision</title>
+<link rel="preload" href="/static/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23171717'/><path d='M7 12.5l3 3 7-7' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+<div class="app">
+  <nav class="nav">
+    <div class="brand"><div class="mark" id="mark"></div><div><b>Vigil</b> <span>bureau de révision</span></div></div>
+    <button class="navitem" data-page="dashboard"><i data-ic="dash"></i>Vue d’ensemble</button>
+    <button class="navitem" data-page="inbox"><i data-ic="inbox"></i>Demandes clients<span class="count" id="nb-pending"></span></button>
+    <button class="navitem" data-page="chat"><i data-ic="chat"></i>Messagerie<span class="count" id="nb-chat"></span></button>
+    <button class="navitem" data-page="audit"><i data-ic="shield"></i>Journal d’audit</button>
+    <button class="navitem" data-page="eval"><i data-ic="flask"></i>Évaluation</button>
+    <button class="navitem" data-page="clients"><i data-ic="folder"></i>Dossiers clients</button>
+    <button class="navitem" data-page="approvals"><i data-ic="stamp"></i>Centre d’approbation<span class="count" id="nb-approvals"></span></button>
+    <button class="navitem" data-page="analytics"><i data-ic="chart"></i>Analyse d’impact</button>
+    <button class="navitem" data-page="database"><i data-ic="db"></i>Base de données</button>
+    <button class="navitem" data-page="settings"><i data-ic="gear"></i>Paramètres</button>
+    <a class="navitem" href="/" style="text-decoration:none"><i data-ic="arrowRight"></i>Changer d’espace</a>
+    <div class="navfoot">
+      <div class="langs" id="langs" role="group" aria-label="Langue"><button data-lang="fr">FR</button><button data-lang="ar">ع</button><button data-lang="en">EN</button></div>
+      <div class="engine" id="engine"><span class="sdot"></span><div><div class="t">Vérification du modèle</div></div></div>
+      <label class="field">Connecté en tant que<input id="reviewer" value="Mme Expert-Comptable"></label>
+      <div class="toggle">Afficher les identifiants <button class="switch" id="reveal" title="Les identifiants sont masqués par défaut"></button></div>
+      <button class="navitem" id="btn-reset"><i data-ic="reset"></i>Réinitialiser la démo</button>
+    </div>
+  </nav>
+  <main class="main">
+    <div class="top"><div><h1 id="title">Vue d’ensemble</h1><div class="sub" id="subtitle"></div></div><div class="spacer"></div><div id="topactions"></div></div>
+    <div class="view" id="view"></div>
+  </main>
+</div>
+<script src="/static/i18n.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

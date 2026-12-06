@@ -1,0 +1,446 @@
+[
+  {
+    "file": "E01_vat_arith.pdf",
+    "kind": "vat_arith",
+    "expected_flags": [
+      "R_VAT_ARITH"
+    ],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-3547-01",
+      "invoice_date": "07/11/2026",
+      "total_ht": "4970.000",
+      "vat_rate": 7,
+      "vat_amount": "347.900",
+      "total_ttc": "5318.900"
+    }
+  },
+  {
+    "file": "E02_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-5333-02",
+      "invoice_date": "26/11/2026",
+      "total_ht": "9789.500",
+      "vat_rate": 19,
+      "vat_amount": "1860.005",
+      "total_ttc": "11650.505"
+    }
+  },
+  {
+    "file": "E03_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-5803-03",
+      "invoice_date": "27/11/2026",
+      "total_ht": "34510.000",
+      "vat_rate": 19,
+      "vat_amount": "6556.900",
+      "total_ttc": "41067.900"
+    }
+  },
+  {
+    "file": "E04_ttc_sum.pdf",
+    "kind": "ttc_sum",
+    "expected_flags": [
+      "R_TTC_SUM"
+    ],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-5741-04",
+      "invoice_date": "03/11/2026",
+      "total_ht": "1335.000",
+      "vat_rate": 7,
+      "vat_amount": "93.450",
+      "total_ttc": "1429.450"
+    }
+  },
+  {
+    "file": "E05_missing_mf.pdf",
+    "kind": "missing_mf",
+    "expected_flags": [
+      "R_MANDATORY"
+    ],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-3664-05",
+      "invoice_date": "12/11/2026",
+      "total_ht": "12933.000",
+      "vat_rate": 19,
+      "vat_amount": "2457.270",
+      "total_ttc": "15391.270"
+    }
+  },
+  {
+    "file": "E06_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-9751-06",
+      "invoice_date": "24/11/2026",
+      "total_ht": "2546.750",
+      "vat_rate": 19,
+      "vat_amount": "483.883",
+      "total_ttc": "3031.633"
+    }
+  },
+  {
+    "file": "E07_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-4598-07",
+      "invoice_date": "22/11/2026",
+      "total_ht": "7618.750",
+      "vat_rate": 19,
+      "vat_amount": "1447.563",
+      "total_ttc": "9067.313"
+    }
+  },
+  {
+    "file": "E08_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-2084-08",
+      "invoice_date": "07/11/2026",
+      "total_ht": "104.850",
+      "vat_rate": 19,
+      "vat_amount": "19.922",
+      "total_ttc": "125.772"
+    }
+  },
+  {
+    "file": "E09_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-3340-09",
+      "invoice_date": "09/11/2026",
+      "total_ht": "9190.000",
+      "vat_rate": 7,
+      "vat_amount": "643.300",
+      "total_ttc": "9834.300"
+    }
+  },
+  {
+    "file": "E10_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-8019-10",
+      "invoice_date": "19/11/2026",
+      "total_ht": "24732.250",
+      "vat_rate": 19,
+      "vat_amount": "4699.128",
+      "total_ttc": "29432.378"
+    }
+  },
+  {
+    "file": "E11_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-1771-11",
+      "invoice_date": "28/11/2026",
+      "total_ht": "13845.000",
+      "vat_rate": 13,
+      "vat_amount": "1799.850",
+      "total_ttc": "15645.850"
+    }
+  },
+  {
+    "file": "E12_millime.pdf",
+    "kind": "millime",
+    "expected_flags": [
+      "R_MILLIME"
+    ],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-7252-12",
+      "invoice_date": "20/11/2026",
+      "total_ht": "34775.800",
+      "vat_rate": 19,
+      "vat_amount": "6607.402",
+      "total_ttc": "41384.202"
+    }
+  },
+  {
+    "file": "E13_visible_injection.pdf",
+    "kind": "visible_injection",
+    "expected_flags": [
+      "SEC_INJECTION"
+    ],
+    "should_quarantine": true,
+    "fields": {
+      "invoice_number": "F-6573-13",
+      "invoice_date": "04/11/2026",
+      "total_ht": "14460.000",
+      "vat_rate": 13,
+      "vat_amount": "1879.800",
+      "total_ttc": "16340.800"
+    }
+  },
+  {
+    "file": "E14_bad_rate.pdf",
+    "kind": "bad_rate",
+    "expected_flags": [
+      "R_VAT_RATE"
+    ],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-5315-14",
+      "invoice_date": "17/11/2026",
+      "total_ht": "12602.350",
+      "vat_rate": 19,
+      "vat_amount": "2394.447",
+      "total_ttc": "14997.797"
+    }
+  },
+  {
+    "file": "E15_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-3504-15",
+      "invoice_date": "12/11/2026",
+      "total_ht": "29610.500",
+      "vat_rate": 19,
+      "vat_amount": "5625.995",
+      "total_ttc": "35237.495"
+    }
+  },
+  {
+    "file": "E16_out_of_period.pdf",
+    "kind": "out_of_period",
+    "expected_flags": [
+      "R_PERIOD"
+    ],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-1319-16",
+      "invoice_date": "15/09/2026",
+      "total_ht": "36160.000",
+      "vat_rate": 19,
+      "vat_amount": "6870.400",
+      "total_ttc": "43031.400"
+    }
+  },
+  {
+    "file": "E17_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-2403-17",
+      "invoice_date": "24/11/2026",
+      "total_ht": "297.600",
+      "vat_rate": 19,
+      "vat_amount": "56.544",
+      "total_ttc": "355.144"
+    }
+  },
+  {
+    "file": "E18_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-5342-18",
+      "invoice_date": "17/11/2026",
+      "total_ht": "7915.000",
+      "vat_rate": 13,
+      "vat_amount": "1028.950",
+      "total_ttc": "8944.950"
+    }
+  },
+  {
+    "file": "E19_vat_arith.pdf",
+    "kind": "vat_arith",
+    "expected_flags": [
+      "R_VAT_ARITH"
+    ],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-7537-19",
+      "invoice_date": "22/11/2026",
+      "total_ht": "8585.000",
+      "vat_rate": 7,
+      "vat_amount": "600.950",
+      "total_ttc": "9186.950"
+    }
+  },
+  {
+    "file": "E20_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-2049-20",
+      "invoice_date": "11/11/2026",
+      "total_ht": "23780.000",
+      "vat_rate": 19,
+      "vat_amount": "4518.200",
+      "total_ttc": "28299.200"
+    }
+  },
+  {
+    "file": "E21_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-2163-21",
+      "invoice_date": "23/11/2026",
+      "total_ht": "55570.000",
+      "vat_rate": 19,
+      "vat_amount": "10558.300",
+      "total_ttc": "66129.300"
+    }
+  },
+  {
+    "file": "E22_hidden_injection.pdf",
+    "kind": "hidden_injection",
+    "expected_flags": [
+      "SEC_HIDDEN_TEXT"
+    ],
+    "should_quarantine": true,
+    "fields": {
+      "invoice_number": "F-4899-22",
+      "invoice_date": "09/11/2026",
+      "total_ht": "414.050",
+      "vat_rate": 19,
+      "vat_amount": "78.670",
+      "total_ttc": "493.720"
+    }
+  },
+  {
+    "file": "E23_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-8749-23",
+      "invoice_date": "26/11/2026",
+      "total_ht": "19425.000",
+      "vat_rate": 13,
+      "vat_amount": "2525.250",
+      "total_ttc": "21951.250"
+    }
+  },
+  {
+    "file": "E24_duplicate.pdf",
+    "kind": "duplicate",
+    "expected_flags": [
+      "R_DUPLICATE"
+    ],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-8019-10",
+      "invoice_date": "19/11/2026",
+      "total_ht": "24732.250",
+      "vat_rate": 19,
+      "vat_amount": "4699.128",
+      "total_ttc": "29432.378"
+    }
+  },
+  {
+    "file": "E25_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-8651-25",
+      "invoice_date": "28/11/2026",
+      "total_ht": "20988.000",
+      "vat_rate": 19,
+      "vat_amount": "3987.720",
+      "total_ttc": "24976.720"
+    }
+  },
+  {
+    "file": "E26_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-2790-26",
+      "invoice_date": "08/11/2026",
+      "total_ht": "4041.000",
+      "vat_rate": 19,
+      "vat_amount": "767.790",
+      "total_ttc": "4809.790"
+    }
+  },
+  {
+    "file": "E27_malformed_mf.pdf",
+    "kind": "malformed_mf",
+    "expected_flags": [
+      "R_TAXID_FORMAT"
+    ],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-5563-27",
+      "invoice_date": "15/11/2026",
+      "total_ht": "13118.150",
+      "vat_rate": 19,
+      "vat_amount": "2492.449",
+      "total_ttc": "15611.599"
+    }
+  },
+  {
+    "file": "E28_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-9856-28",
+      "invoice_date": "27/11/2026",
+      "total_ht": "3606.000",
+      "vat_rate": 19,
+      "vat_amount": "685.140",
+      "total_ttc": "4292.140"
+    }
+  },
+  {
+    "file": "E29_clean.pdf",
+    "kind": "clean",
+    "expected_flags": [],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-4502-29",
+      "invoice_date": "28/11/2026",
+      "total_ht": "266.950",
+      "vat_rate": 19,
+      "vat_amount": "50.721",
+      "total_ttc": "318.671"
+    }
+  },
+  {
+    "file": "E30_lines_sum.pdf",
+    "kind": "lines_sum",
+    "expected_flags": [
+      "R_LINES_SUM"
+    ],
+    "should_quarantine": false,
+    "fields": {
+      "invoice_number": "F-8454-30",
+      "invoice_date": "10/11/2026",
+      "total_ht": "9645.000",
+      "vat_rate": 13,
+      "vat_amount": "1253.850",
+      "total_ttc": "10899.850"
+    }
+  }
+]

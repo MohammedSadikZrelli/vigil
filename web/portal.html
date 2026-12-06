@@ -1,0 +1,648 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace client · Vigil</title>
+<!-- Design pass with unslop by Damir Sokolovsky (@heydamir), CC BY 4.0 -->
+<style>
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(/static/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(/static/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(/static/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;font-display:swap;src:url(/static/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(/static/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+:root{--bg:#fafafa;--card:#fff;--raised:#f4f4f5;--line:rgba(23,23,23,.08);--line2:rgba(23,23,23,.14);--ink:#171717;--ink2:#525252;--ink3:#737373;
+  --acc:#1f6f4a;--acc-h:#195c3d;--acc-soft:#edf5f0;--red:#b42318;--red-soft:#fbe9e7;--amb:#8a4b0f;--amb-soft:#fbf1e4;--ease:cubic-bezier(.22,1,.36,1)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;font-size:14px;line-height:22px;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.faint{color:var(--ink3)}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:56px;padding:0 24px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .mark{width:24px;height:24px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center}
+header b{font-weight:500}
+header .sub{color:var(--ink3);font-size:13px}
+header .sp{flex:1}
+header select{height:36px;max-width:240px;border:0;border-radius:8px;padding:0 10px;background:var(--raised);font-size:13px}
+header a{font-size:13px;color:var(--ink2);text-decoration:none;white-space:nowrap}
+header a:hover{color:var(--ink)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:32px 24px 64px;display:flex;flex-direction:column;gap:24px}
+.wrap>*{min-width:0}
+
+/* page head */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.head .who{font-size:12px;color:var(--ink3)}
+.head h1{margin:2px 0 0;font-size:26px;line-height:34px;font-weight:500}
+.head p{margin:4px 0 0;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:8px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line2);font-weight:500;white-space:nowrap;transition:background-color .15s var(--ease)}
+.btn:hover{background:var(--raised)}
+.btn.primary{background:var(--acc);color:#fff;box-shadow:none}
+.btn.primary:hover{background:var(--acc-h)}
+.btn.sm{height:32px;padding:0 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{padding:16px 20px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.stat .l{font-size:13px;color:var(--ink2)}
+.stat .v{margin-top:4px;font-size:28px;line-height:36px;font-weight:500;font-variant-numeric:tabular-nums}
+.stat .d{font-size:12px;color:var(--ink3)}
+.stat.alert .v{color:var(--red)}
+.stat.good .v{color:var(--acc)}
+
+/* to do */
+.card{background:var(--card);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04),inset 0 0 0 1px var(--line);min-width:0}
+.ch{display:flex;align-items:baseline;gap:8px;padding:16px 20px 0;font-weight:500}
+.ch .faint{font-weight:400;font-size:13px}
+.todo{padding:8px 20px 12px}
+.td{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.td:first-child{border-top:0}
+.td .dot{width:28px;height:28px;border-radius:14px;display:grid;place-items:center}
+.td .dot.no{background:var(--red-soft);color:var(--red)} .td .dot.msg{background:var(--acc-soft);color:var(--acc)} .td .dot.ok{background:var(--acc-soft);color:var(--acc)}
+.td .t{font-weight:500} .td .s{font-size:12px;color:var(--ink3)}
+.td .act{display:flex;gap:6px}
+.clear{display:flex;align-items:center;gap:12px;padding:12px 20px 16px;color:var(--ink2)}
+
+/* requests + detail */
+.grid{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:16px;align-items:start}
+.reqs{padding-bottom:8px}
+.filters{display:flex;gap:4px;padding:12px 20px 8px;flex-wrap:wrap}
+.filters button{height:28px;padding:0 10px;border:0;border-radius:14px;background:none;color:var(--ink2);font-size:13px}
+.filters button.on{background:var(--raised);color:var(--ink);font-weight:500}
+.row{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 20px;border-top:1px solid var(--line);position:relative}
+.row:hover{background:#fcfcfc}
+.row.sel{background:var(--acc-soft)}
+.row.sel::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 2px 2px 0;background:var(--acc)}
+.row .r1{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink3)}
+.row .r1 .new{width:8px;height:8px;border-radius:4px;background:var(--acc)}
+.row .r1 .when{margin-left:auto}
+.row .r2{margin-top:4px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .r3{display:flex;align-items:center;gap:10px;margin-top:8px}
+.bar{flex:1;max-width:120px;height:4px;border-radius:2px;background:var(--raised);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:2px;background:var(--acc)}
+.bar.no i{background:var(--red)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:11px;font-size:12px;background:var(--raised);color:var(--ink2);white-space:nowrap}
+.pill i{width:6px;height:6px;border-radius:3px;background:var(--ink3)}
+.pill.amb{background:var(--amb-soft);color:var(--amb)} .pill.amb i{background:#c48a3a}
+.pill.ok{background:var(--acc-soft);color:var(--acc)} .pill.ok i{background:var(--acc)}
+.pill.no{background:var(--red-soft);color:var(--red)} .pill.no i{background:var(--red)}
+.pill.run i{background:var(--acc);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.empty{padding:24px 20px;color:var(--ink3)}
+
+.detail{padding:24px}
+.dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dh .id{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink3)}
+.quote{margin-top:12px;padding-left:12px;border-left:2px solid var(--line2);color:var(--ink2);line-height:1.7;overflow-wrap:anywhere}
+
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:24px 0 8px}
+.st{position:relative;padding-top:20px;font-size:12px;color:var(--ink3);line-height:16px;padding-right:8px}
+.st::before{content:"";position:absolute;top:5px;left:0;right:0;height:2px;background:var(--line2)}
+.st:last-child::before{right:auto;width:12px}
+.st b{position:absolute;top:0;left:0;width:12px;height:12px;border-radius:6px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line2)}
+.st.done{color:var(--ink2)} .st.done::before{background:var(--acc)} .st.done b{background:var(--acc);box-shadow:none}
+.st.cur{color:var(--ink);font-weight:500} .st.cur b{box-shadow:inset 0 0 0 3px var(--acc)}
+.st.fail{color:var(--red);font-weight:500} .st.fail b{background:var(--red);box-shadow:none}
+
+.dec{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border-radius:10px}
+.dec b{display:block;font-size:15px}
+.dec.ok{background:var(--acc-soft);color:var(--acc)} .dec.no{background:var(--red-soft);color:var(--red)}
+.dec span{color:var(--ink2)}
+
+.sec{margin-top:24px}
+.sec h3{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font-size:14px;font-weight:500}
+.sec h3 .faint{font-weight:400;font-size:12px}
+.ck{border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.cki{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.cki:first-child{border-top:0}
+.cki .mk{width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--raised);color:var(--ink3)}
+.cki.ok .mk{background:var(--acc);color:#fff} .cki.no .mk{background:var(--red);color:#fff}
+.cki.no{background:#fffafa}
+.cki .sub{font-size:12px;color:var(--ink3);overflow-wrap:anywhere}
+.cki .stt{font-size:12px;color:var(--ink3);white-space:nowrap}
+.ckb{display:flex;gap:6px}
+.up{position:relative;overflow:hidden}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* assistant */
+.ai{border-radius:12px;box-shadow:inset 0 0 0 1px rgba(31,111,74,.3);overflow:hidden}
+.aih{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--acc-soft)}
+.aih .av{flex:none;width:28px;height:28px;border-radius:8px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:14px}
+.aih .t{font-weight:500} .aih .s{font-size:12px;color:var(--ink2)}
+.ailog{display:flex;flex-direction:column;gap:8px;padding:14px;max-height:340px;overflow:auto}
+.aim{padding:8px 12px;border-radius:12px;line-height:21px;white-space:pre-wrap;max-width:85%;overflow-wrap:anywhere}
+.aim.user{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.aim.assistant{align-self:flex-start;background:var(--raised);border-bottom-left-radius:4px}
+.aim.wait{color:var(--ink3)}
+.aim .note{margin-top:6px;font-size:12px;color:var(--ink3)}
+.aifw{display:inline-flex;margin-top:8px;border:0;border-radius:6px;padding:6px 10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line2);font-size:12px}
+.aisug{display:flex;flex-wrap:wrap;gap:6px}
+.aisug button{border:0;border-radius:16px;padding:6px 12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line2);font-size:13px}
+.aisug button:hover{background:var(--raised)}
+.aiin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:0 14px 14px}
+.aiin input{height:40px;padding:0 12px;border-radius:8px;border:0;box-shadow:inset 0 0 0 1px var(--line2);min-width:0;background:var(--card)}
+.aiin input:focus,textarea:focus,select:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc)}
+
+/* messages */
+.thread{display:flex;flex-direction:column;gap:8px}
+.msg{padding:12px 14px;border-radius:10px;background:var(--raised);white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.msg.me{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);margin-left:32px}
+.msg .from{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;font-size:12px;color:var(--ink3);white-space:normal}
+.visa{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--acc);box-shadow:inset 0 0 0 1px rgba(31,111,74,.55);transform:rotate(-2deg);background:#fff}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px;align-items:end}
+textarea{width:100%;border:0;border-radius:8px;padding:8px 12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line2);resize:vertical;line-height:1.6}
+.ask textarea{min-height:44px}
+
+.foot{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink3)}
+
+/* new request drawer */
+.drawer{position:fixed;inset:0;z-index:40;display:none;background:rgba(23,23,23,.32)}
+.drawer.on{display:flex;justify-content:flex-end}
+.panel{width:min(480px,100%);height:100%;overflow:auto;background:var(--card);padding:24px;box-shadow:-8px 0 24px rgba(0,0,0,.08)}
+.panel .top{display:flex;align-items:center;justify-content:space-between}
+.panel h2{margin:0;font-size:20px;font-weight:500}
+.panel label{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin:20px 0 6px}
+.panel textarea{min-height:120px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.drop{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border:0;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink2);background:var(--card)}
+.drop:hover{background:var(--raised)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.th{position:relative;width:84px;font-size:11px;color:var(--ink3);text-align:center}
+.th img,.th .pdf{display:block;width:84px;height:108px;object-fit:cover;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);background:#f4f3ef}
+.th .pdf{line-height:108px;font-weight:500;color:var(--red)}
+.th button{position:absolute;top:4px;right:4px;width:22px;height:22px;border:0;border-radius:11px;background:rgba(0,0,0,.6);color:#fff;line-height:20px}
+.hint{font-size:12px;color:var(--ink3);margin-top:8px}
+.panel .btn.primary{width:100%;height:48px;margin-top:24px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;padding:10px 16px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+
+/* direct chat with the accountant */
+.hbtn{position:relative;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:0;border-radius:8px;background:var(--acc);color:#fff;font-size:13px;font-weight:500}
+.hbtn:hover{background:var(--acc-h)}
+.hbtn i{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#fff;color:var(--acc);font-size:11px;display:none;place-items:center}
+.hbtn i.on{display:grid}
+.cpanel{display:flex;flex-direction:column;padding:0}
+.chd{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.chd b{font-weight:500}
+.cav{width:40px;height:40px;flex:none;border-radius:20px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center}
+.cav .ic{width:20px;height:20px}
+.cmsgs{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:#fafafa}
+.cday{align-self:center;font-size:12px;color:var(--ink3);background:var(--card);padding:2px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.cm{display:flex;flex-direction:column;max-width:82%}
+.cm.client{align-self:flex-end;align-items:flex-end}
+.cm.accountant{align-self:flex-start}
+.cm .b{padding:10px 14px;border-radius:16px;line-height:21px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm.client .b{background:var(--acc);color:#fff;border-bottom-right-radius:4px}
+.cm.accountant .b{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-bottom-left-radius:4px}
+.cm .m{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11px;color:var(--ink3)}
+.cempty{margin:auto;text-align:center;color:var(--ink3);max-width:280px}
+.cempty b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+.cq{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px 0}
+.cq button{flex:none;border:0;border-radius:16px;padding:6px 12px;background:var(--raised);font-size:12px;color:var(--ink2)}
+.cw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;padding:12px 20px 0}
+.cw textarea{min-height:48px;max-height:140px}
+.cw .btn{height:48px}
+.cf{padding:8px 20px 16px;font-size:12px;color:var(--ink3)}
+@media (max-width:560px){.hbtn .lbl{display:none}}
+/* live scanner */
+.scanner{position:fixed;inset:0;background:#0d0d0c;z-index:70;display:none;flex-direction:column;color:#fff}
+.scanner.on{display:flex}
+.scanner .stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.scanner video{width:100%;height:100%;object-fit:cover;display:block}
+.scanner .frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.9);border-radius:8px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45);pointer-events:none}
+.scanner .frame i{position:absolute;width:24px;height:24px;border:4px solid #3fb27f}
+.scanner .frame i:nth-child(1){left:-4px;top:-4px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+.scanner .frame i:nth-child(2){right:-4px;top:-4px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+.scanner .frame i:nth-child(3){left:-4px;bottom:-4px;border-right:0;border-top:0;border-radius:0 0 0 8px}
+.scanner .frame i:nth-child(4){right:-4px;bottom:-4px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.scanner .tip{position:absolute;top:16px;left:0;right:0;text-align:center;font-size:13px;color:rgba(255,255,255,.85)}
+.scanner .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+.scanner .sbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px 20px calc(16px + env(safe-area-inset-bottom))}
+.scanner .shot{width:68px;height:68px;border-radius:34px;border:4px solid #fff;background:#3fb27f}
+.scanner .shot:active{transform:scale(.94)}
+.scanner .txt{background:none;border:0;color:#fff;padding:8px}
+.scanner .strip{display:flex;gap:6px;overflow-x:auto;padding:0 20px 4px;min-height:0}
+.scanner .strip img{height:56px;border-radius:4px;background:#fff}
+
+@media (max-width:960px){
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  header{padding:0 16px} header .sub{display:none} header select{max-width:150px}
+  .wrap{padding:20px 16px 48px;gap:16px}
+  .head h1{font-size:22px;line-height:28px}
+  .detail{padding:16px}
+  .steps{grid-template-columns:repeat(5,minmax(0,1fr))} .st{font-size:11px}
+  .cki{grid-template-columns:22px minmax(0,1fr)} .cki .ckb,.cki .stt{grid-column:2}
+  .td{grid-template-columns:28px minmax(0,1fr)} .td .act{grid-column:2}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark"><svg class="ic" style="width:14px;height:14px;stroke-width:2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+  <b>Vigil</b><span class="sub">Espace client</span>
+  <span class="sp"></span>
+  <button class="hbtn" id="chat-open" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="lbl">Mon comptable</span><i id="chat-n"></i></button>
+  <select id="client" aria-label="Société"></select>
+  <a href="/">Changer d’espace</a>
+</header>
+
+<div class="wrap">
+  <div class="head">
+    <div><div class="who" id="period"></div><h1 id="cname">Mon espace</h1><p>Vos demandes au cabinet, les pièces attendues et les réponses signées de votre comptable</p></div>
+    <button class="btn primary" id="new"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nouvelle demande</button>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="card" id="todo-card"><div class="ch">À faire de votre côté<span class="faint" id="todo-n"></span></div><div id="todo"></div></div>
+
+  <div class="grid">
+    <div class="card reqs">
+      <div class="ch">Mes demandes</div>
+      <div class="filters" id="filters"></div>
+      <div id="rows"><div class="empty">Chargement</div></div>
+    </div>
+    <div class="card detail" id="detail"><div class="empty">Choisissez une demande</div></div>
+  </div>
+
+  <div class="foot"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Vos documents restent au cabinet. Aucune réponse ne vous est envoyée sans le visa de votre comptable</div>
+</div>
+
+<div class="drawer" id="drawer" role="dialog" aria-label="Nouvelle demande">
+  <div class="panel">
+    <div class="top"><h2>Nouvelle demande</h2><button class="btn sm" id="close">Fermer</button></div>
+    <label for="text">Votre message</label>
+    <textarea id="text" dir="auto" placeholder="Bonjour, voici les factures du mois. أرسل وثائقك أو سؤالك"></textarea>
+    <label>Pièces jointes</label>
+    <div class="pick">
+      <button type="button" class="drop" id="scan"><svg class="ic" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Scanner une page</button>
+      <button type="button" class="drop" id="drop"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Choisir un fichier</button>
+    </div>
+    <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+    <input type="file" id="files" accept="image/*,application/pdf" multiple hidden>
+    <div class="thumbs" id="flist"></div>
+    <div class="hint">Posez la facture à plat, bien éclairée, sans ombre. Une photo par page : Vigil la redresse et la nettoie au cabinet</div>
+    <button class="btn primary" id="send">Envoyer au cabinet</button>
+  </div>
+</div>
+
+<div class="drawer" id="chat" role="dialog" aria-label="Messagerie avec votre comptable">
+  <div class="panel cpanel">
+    <div class="chd"><span class="cav"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+      <div style="flex:1;min-width:0"><b>Votre cabinet comptable</b><div class="faint" style="font-size:12px">Réponse d’un comptable, signée de son visa</div></div>
+      <button class="btn sm" id="chat-close" type="button">Fermer</button></div>
+    <div class="cmsgs" id="cmsgs"></div>
+    <div class="cq" id="cq"></div>
+    <div class="cw"><textarea id="cbody" rows="2" dir="auto" placeholder="Écrire à votre comptable"></textarea><button class="btn primary" id="csend" type="button">Envoyer</button></div>
+    <div class="cf">Un humain vous répond, pas l’IA. Pour l’état d’une demande, l’assistant de la demande répond tout de suite</div>
+  </div>
+</div>
+
+<div class="scanner" id="scanner" role="dialog" aria-label="Scanner">
+  <div class="stage"><video id="vid" playsinline muted></video><div class="frame" id="frame"><i></i><i></i><i></i><i></i></div>
+    <div class="tip">Cadrez la page dans le rectangle, puis appuyez sur le bouton</div><div class="flash" id="flash"></div></div>
+  <div class="strip" id="strip"></div>
+  <div class="sbar"><button class="txt" id="sc-cancel" type="button">Annuler</button>
+    <button class="shot" id="sc-shot" type="button" aria-label="Capturer la page"></button>
+    <button class="txt" id="sc-done" type="button" style="text-align:right;font-weight:600">Terminer</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (q) => document.querySelector(q);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const initials = (n) => (n || "").replace(/\b(Mme|Mr|Mrs|Ms|M|Me)\.?\s+/gi, "").split(/[\s-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+const dt = (iso) => new Date(iso).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+const toast = (t) => { $("#toast").textContent = t; $("#toast").classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => $("#toast").classList.remove("on"), 3000); };
+const client = () => $("#client").value;
+
+const svg = (p) => `<svg class="ic" viewBox="0 0 24 24">${p}</svg>`;
+const I = { alert: svg('<path d="M12 8v5"/><path d="M12 16.5v.01"/><circle cx="12" cy="12" r="9"/>'), x: svg('<path d="M18 6 6 18M6 6l12 12"/>'),
+  mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'), check: svg('<path d="M20 6 9 17l-5-5"/>') };
+let CASES = [], SEL = null, FILTER = "all", CLIENTS = [];
+const SEEN = JSON.parse(localStorage.getItem("vigil-seen") || "{}");
+const AI = {};   // case id -> {log:[{role, content, forward, q, sent}], busy}
+if (location.hash.startsWith("#ai=")) SEL = decodeURIComponent(location.hash.slice(4));
+
+/* ---------- derived state of one request */
+const isDone = (c) => c.decided && ["approved", "exported"].includes(c.status);
+const isRefused = (c) => c.decided && c.status === "rejected";
+const missingItems = (c) => (c.checklist?.items || []).filter((i) => i.required && (i.status === "missing" || i.status === "quarantined"));
+const firmMsgs = (c) => (c.thread || []).filter((m) => m.from === "firm");
+const unread = (c) => firmMsgs(c).filter((m) => !SEEN[c.id] || m.at > SEEN[c.id]).length;
+function pill(c) {
+  if (c.running) return `<span class="pill run"><i></i>En traitement</span>`;
+  if (isDone(c)) return `<span class="pill ok"><i></i>Acceptée</span>`;
+  if (isRefused(c)) return `<span class="pill no"><i></i>Refusée</span>`;
+  if (c.status === "awaiting_documents" || (missingItems(c).length && !c.decided)) return `<span class="pill amb"><i></i>Pièces manquantes</span>`;
+  if (c.status === "pending_review") return `<span class="pill"><i></i>En revue</span>`;
+  if (["approved", "rejected"].includes(c.status)) return `<span class="pill"><i></i>Décision signée</span>`;
+  return `<span class="pill"><i></i>${esc(c.label)}</span>`;
+}
+
+/* ---------- stats and to-do */
+function renderTop() {
+  const open = CASES.filter((c) => !c.decided && c.status !== "exported").length;
+  const miss = CASES.filter((c) => !isDone(c)).reduce((n, c) => n + missingItems(c).length, 0);
+  const msgs = CASES.reduce((n, c) => n + firmMsgs(c).length, 0), news = CASES.reduce((n, c) => n + unread(c), 0);
+  const ok = CASES.filter(isDone).length;
+  $("#stats").innerHTML = [
+    ["Demandes en cours", open, open ? "suivies par votre comptable" : "aucune en attente", ""],
+    ["Pièces à envoyer", miss, miss ? "pour compléter vos demandes" : "tout est reçu", miss ? "alert" : "good"],
+    ["Messages du cabinet", msgs, news ? `${news} nouveau(x)` : "tous lus", ""],
+    ["Demandes acceptées", ok, `sur ${CASES.length} au total`, ""],
+  ].map(([l, v, d, k]) => `<div class="stat ${k}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+
+  const items = [];
+  for (const c of CASES) {
+    if (!isDone(c)) for (const i of missingItems(c)) items.push(`<div class="td"><span class="dot no">${I.alert}</span><div><div class="t">Envoyer : ${esc(i.label)}</div>
+      <div class="s">Demande <span class="mono">${esc(c.id)}</span>${i.status === "quarantined" ? " · la pièce reçue a été refusée par le contrôle de sécurité" : ""}</div></div>
+      <div class="act">${upBtns(c.id)}</div></div>`);
+    if (isRefused(c)) items.push(`<div class="td"><span class="dot no">${I.x}</span><div><div class="t">Demande refusée : lire le motif</div><div class="s">Demande <span class="mono">${esc(c.id)}</span> · vous pouvez renvoyer des pièces corrigées</div></div>
+      <div class="act"><button class="btn sm" data-open="${esc(c.id)}">Voir</button></div></div>`);
+    if (unread(c)) items.push(`<div class="td"><span class="dot msg">${I.mail}</span><div><div class="t">Nouveau message de votre comptable</div><div class="s">Demande <span class="mono">${esc(c.id)}</span></div></div>
+      <div class="act"><button class="btn sm" data-open="${esc(c.id)}">Lire</button></div></div>`);
+  }
+  if (typeof CHATN !== "undefined" && CHATN) items.unshift(`<div class="td"><span class="dot msg">${I.mail}</span><div><div class="t">${CHATN} nouveau(x) message(s) de votre comptable</div><div class="s">Messagerie directe avec le cabinet</div></div>
+      <div class="act"><button class="btn sm primary" id="todo-chat" onclick="chatOpen()">Ouvrir</button></div></div>`);
+  $("#todo-n").textContent = items.length ? `${items.length}` : "";
+  $("#todo").innerHTML = items.length ? `<div class="todo">${items.join("")}</div>`
+    : `<div class="clear"><span class="td"><span class="dot ok">${I.check}</span></span>Rien à faire : votre comptable a tout ce qu’il lui faut</div>`;
+}
+
+/* ---------- list */
+const FILTERS = [["all", "Toutes"], ["todo", "À compléter"], ["review", "En cours"], ["done", "Terminées"]];
+function inFilter(c) {
+  if (FILTER === "todo") return !isDone(c) && (missingItems(c).length || isRefused(c));
+  if (FILTER === "review") return !c.decided;
+  if (FILTER === "done") return c.decided;
+  return true;
+}
+function renderRows() {
+  $("#filters").innerHTML = FILTERS.map(([k, l]) => `<button data-f="${k}" class="${FILTER === k ? "on" : ""}">${l}</button>`).join("");
+  const rows = CASES.filter(inFilter);
+  $("#rows").innerHTML = rows.length ? rows.map((c) => {
+    const k = c.checklist || { required: 0, complete: 0 }, pct = k.required ? Math.round(100 * k.complete / k.required) : 100;
+    return `<button class="row ${c.id === SEL ? "sel" : ""}" data-open="${esc(c.id)}">
+      <div class="r1"><span class="mono">${esc(c.id)}</span>${unread(c) ? `<span class="new" title="Nouveau message"></span>` : ""}<span class="when">${esc(dt(c.created_at))}</span></div>
+      <div class="r2" dir="auto">${esc(c.text)}</div>
+      <div class="r3">${pill(c)}${k.required ? `<span class="bar ${pct < 100 ? "no" : ""}"><i style="width:${pct}%"></i></span><span class="faint" style="font-size:12px">${k.complete}/${k.required} pièces</span>` : ""}</div></button>`;
+  }).join("") : `<div class="empty">Aucune demande ici</div>`;
+}
+
+/* ---------- detail */
+function steps(c) {
+  const k = c.checklist || { required: 0, complete: 0 };
+  const docsOk = !k.required || k.complete >= k.required, analysed = ["pending_review", "approved", "rejected", "exported"].includes(c.status);
+  const s = [
+    ["Demande envoyée", "done"],
+    ["Pièces complètes", docsOk ? "done" : "cur"],
+    ["Analyse par les agents", analysed ? "done" : docsOk ? "cur" : ""],
+    ["Revue du comptable", c.decided || ["approved", "rejected", "exported"].includes(c.status) ? "done" : c.status === "pending_review" ? "cur" : ""],
+    [isRefused(c) ? "Refusée" : isDone(c) ? "Acceptée" : "Décision", isRefused(c) ? "fail" : isDone(c) ? "done" : ""],
+  ];
+  return `<div class="steps">${s.map(([l, st]) => `<div class="st ${st}"><b></b>${l}</div>`).join("")}</div>`;
+}
+const upBtns = (id) => `<button type="button" class="btn sm" data-scan="${esc(id)}">Scanner</button><label class="btn sm up">Fichier<input type="file" accept="image/*,application/pdf" multiple data-up="${esc(id)}"></label>`;
+const CK = { received: ["✓", "ok", "Reçue"], missing: ["!", "no", "À envoyer"], quarantined: ["!", "no", "Refusée par le contrôle de sécurité, à renvoyer"], reading: ["…", "", "En cours de lecture"] };
+const FROM = { client_reply: "Réponse du cabinet", decision_rejected: "Refus motivé du cabinet", document_request: "Pièces demandées par le cabinet", accountant_message: "Message de votre comptable" };
+function aiHtml(c) {
+  const s = AI[c.id] || (AI[c.id] = { log: [] });
+  return `<div class="ai" data-ai="${esc(c.id)}"><div class="aih"><span class="av">✦</span><div><div class="t">Assistant de cette demande</div>
+      <div class="s">Il connaît l’état de la demande et les pièces reçues. Il ne donne ni montant ni conseil fiscal : pour cela, il transmet à votre comptable</div></div></div>
+    <div class="ailog">${s.log.map((m, i) => `<div class="aim ${m.role} ${m.wait ? "wait" : ""}" dir="auto">${esc(m.content)}${m.forward && !m.sent ? `<br><button type="button" class="aifw" data-aifw="${i}">Transmettre ma question au comptable</button>` : m.sent ? `<div class="note">Question transmise à votre comptable</div>` : ""}</div>`).join("")}
+      ${s.log.length ? "" : `<div class="aisug">${["Ma demande est-elle complète ?", "Que dois-je encore envoyer ?", "Où en est ma demande ?", "Comment bien scanner une facture ?"].map((q) => `<button type="button" data-aiq="${esc(q)}">${esc(q)}</button>`).join("")}</div>`}</div>
+    <div class="aiin"><input type="text" dir="auto" placeholder="Posez votre question sur cette demande" ${s.busy ? "disabled" : ""}><button type="button" class="btn primary sm" style="height:40px" data-aisend ${s.busy ? "disabled" : ""}>Demander</button></div></div>`;
+}
+function renderDetail() {
+  const c = CASES.find((x) => x.id === SEL);
+  if (!c) { $("#detail").innerHTML = `<div class="empty">Choisissez une demande dans la liste</div>`; return; }
+  const ck = c.checklist || { items: [] }, canUp = !isDone(c);
+  $("#detail").innerHTML = `
+    <div class="dh"><span class="id">${esc(c.id)} · envoyée le ${esc(dt(c.created_at))}</span><span style="flex:1"></span>${pill(c)}</div>
+    <div class="quote" dir="auto">${esc(c.text)}</div>
+    ${steps(c)}
+    ${isRefused(c) ? `<div class="dec no"><div><b>Demande refusée</b><span>Le motif est dans les échanges ci-dessous. Envoyez des pièces corrigées : la demande sera revue à nouveau</span></div></div>`
+      : isDone(c) ? `<div class="dec ok"><div><b>Demande acceptée</b><span>Validée et signée par votre comptable</span></div></div>` : ""}
+    ${ck.items.length ? `<div class="sec"><h3>Pièces justificatives${ck.required ? `<span class="faint">${ck.complete} sur ${ck.required} requise(s)</span>` : ""}</h3><div class="ck">
+      ${ck.items.map((i) => { const [s, k, l] = CK[i.status] || ["", "", i.status]; const need = i.status === "missing" || i.status === "quarantined";
+        return `<div class="cki ${k}"><span class="mk">${s}</span><div style="min-width:0"><div>${esc(i.label)}${i.required ? "" : ` <span class="faint">(en plus)</span>`}</div>
+          <div class="sub">${i.files.length ? i.files.map((f) => esc(f.name)).join(", ") : "Pas encore reçue"}</div></div>
+          ${need && canUp ? `<span class="ckb">${upBtns(c.id)}</span>` : `<span class="stt">${esc(l)}</span>`}</div>`; }).join("")}
+      ${isRefused(c) ? `<div class="cki"><span class="mk">↻</span><div><div>Envoyer des pièces corrigées</div><div class="sub">La demande repasse par les agents, puis par votre comptable</div></div><span class="ckb">${upBtns(c.id)}</span></div>` : ""}
+    </div></div>` : ""}
+    <div class="sec"><h3>Demander à l’assistant</h3>${aiHtml(c)}</div>
+    <div class="sec"><h3>Échanges avec votre comptable<span class="faint">chaque message du cabinet porte son visa</span></h3><div class="thread">
+      ${(c.thread || []).map((m) => m.from === "client"
+        ? `<div class="msg me" dir="auto"><div class="from">Vous · ${esc(dt(m.at))} · ${m.answered ? "répondu" : "en attente de réponse"}</div>${esc(m.body)}</div>`
+        : `<div class="msg" dir="auto"><div class="from">${esc(FROM[m.kind] || "Message du cabinet")}<span class="visa">Visé · ${esc(initials(m.by))} · ${esc(dt(m.at).slice(0, 5))}</span></div>${esc(m.body)}</div>`).join("")
+        || `<div class="faint">Pas encore d’échange sur cette demande</div>`}</div>
+      <div class="ask"><textarea id="ask" rows="2" dir="auto" placeholder="Écrire à votre comptable"></textarea><button type="button" class="btn" id="ask-send">Envoyer</button></div></div>`;
+  const lg = $("#detail .ailog"); if (lg) lg.scrollTop = lg.scrollHeight;
+  const last = firmMsgs(c).map((m) => m.at).sort().pop();
+  if (last && SEEN[c.id] !== last) { SEEN[c.id] = last; localStorage.setItem("vigil-seen", JSON.stringify(SEEN)); }
+}
+
+/* ---------- render all, without wiping what the client is typing */
+let SIG = "";
+function render(force) {
+  const typing = [...document.querySelectorAll("#detail textarea, #detail input[type=text]")].some((t) => t.value.trim());
+  const sig = JSON.stringify([CASES, SEL, FILTER, AI]);
+  if (!force && (sig === SIG || typing)) { renderTop(); return; }
+  SIG = sig; renderRows(); renderDetail(); renderTop();
+}
+async function refresh(force) {
+  try { CASES = await (await fetch(`/api/portal/${client()}`)).json(); } catch { return; }
+  if (!SEL || !CASES.some((c) => c.id === SEL)) SEL = (CASES.find((c) => !isDone(c)) || CASES[0] || {}).id || null;
+  render(force);
+}
+function open(id) { SEL = id; render(true); if (innerWidth < 960) $("#detail").scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+/* ---------- events (delegated, so re-renders never lose them) */
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("button,[data-open]"); if (!t) return;
+  if (t.dataset.open) return open(t.dataset.open);
+  if (t.dataset.f) { FILTER = t.dataset.f; return render(true); }
+  if (t.dataset.scan) return openScanner(t.dataset.scan);
+  if (t.dataset.aiq) return aiAsk(SEL, t.dataset.aiq);
+  if (t.hasAttribute("data-aisend")) { const i = $("#detail .aiin input"); const q = i.value; i.value = ""; return aiAsk(SEL, q); }
+  if (t.dataset.aifw !== undefined) {
+    const m = AI[SEL].log[+t.dataset.aifw]; t.disabled = true;
+    await fetch(`/api/portal/${client()}/cases/${SEL}/messages`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ body: m.q }) });
+    m.sent = true; toast("Question transmise à votre comptable"); return refresh(true);
+  }
+  if (t.id === "ask-send") {
+    const v = $("#ask").value.trim(); if (!v) return $("#ask").focus();
+    t.disabled = true;
+    await fetch(`/api/portal/${client()}/cases/${SEL}/messages`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ body: v }) });
+    $("#ask").value = ""; toast("Message envoyé à votre comptable"); return refresh(true);
+  }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("#detail .aiin input")) { const q = e.target.value; e.target.value = ""; aiAsk(SEL, q); } });
+document.addEventListener("change", (e) => { if (e.target.dataset.up) uploadTo(e.target.dataset.up, [...e.target.files]); });
+
+async function uploadTo(id, files) {
+  if (!files.length) return;
+  const fd = new FormData(); for (const f of files) fd.append("files", f);
+  toast("Envoi de " + files.length + " pièce(s)…");
+  const r = await fetch(`/api/portal/${client()}/cases/${id}/documents`, { method: "POST", body: fd });
+  toast(r.ok ? "Pièce(s) reçue(s) : le cabinet les lit maintenant" : "Envoi impossible");
+  refresh(true);
+}
+
+async function aiAsk(id, q) {
+  if (!id || !(q || "").trim()) return;
+  const s = AI[id] || (AI[id] = { log: [] });
+  const hist = s.log.filter((m) => !m.wait).map((m) => ({ role: m.role, content: m.content }));
+  s.log.push({ role: "user", content: q }, { role: "assistant", content: "L’assistant regarde votre demande…", wait: true }); s.busy = true; render(true);
+  let a;
+  try {
+    const r = await fetch(`/api/portal/${client()}/cases/${id}/assistant`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, history: hist }) });
+    const j = await r.json();
+    a = r.ok ? { role: "assistant", content: j.answer, forward: j.forward, q } : null;
+  } catch { a = null; }
+  s.log[s.log.length - 1] = a || { role: "assistant", content: "L’assistant est indisponible. Écrivez directement à votre comptable ci-dessous" };
+  s.busy = false; render(true);
+}
+
+/* ---------- new request drawer */
+let picked = [];
+function thumbs() {
+  $("#flist").innerHTML = picked.map((f, i) => `<div class="th">${f.type.startsWith("image/") ? `<img src="${URL.createObjectURL(f)}" alt="">` : `<span class="pdf">PDF</span>`}
+    <span>${f.type.startsWith("image/") ? "Page " + (picked.slice(0, i + 1).filter((x) => x.type.startsWith("image/")).length) : esc(f.name)}</span><button type="button" data-rm="${i}" aria-label="Retirer">×</button></div>`).join("");
+  document.querySelectorAll("[data-rm]").forEach((b) => (b.onclick = () => { picked.splice(+b.dataset.rm, 1); thumbs(); }));
+}
+function add(input) { for (const f of input.files) picked.push(f.type.startsWith("image/") && !f.name.includes(".") ? new File([f], `scan_${Date.now()}.jpg`, { type: f.type }) : f); input.value = ""; thumbs(); }
+$("#new").onclick = () => $("#drawer").classList.add("on");
+$("#close").onclick = () => $("#drawer").classList.remove("on");
+$("#drawer").onclick = (e) => { if (e.target === $("#drawer")) $("#drawer").classList.remove("on"); };
+$("#scan").onclick = () => openScanner(null);
+$("#drop").onclick = () => $("#files").click();
+$("#cam").onchange = () => { if (scanTarget) { uploadTo(scanTarget, [...$("#cam").files]); $("#cam").value = ""; } else add($("#cam")); };
+$("#files").onchange = () => add($("#files"));
+$("#send").onclick = async () => {
+  if (!$("#text").value.trim() && !picked.length) { $("#text").focus(); return; }
+  const fd = new FormData();
+  fd.append("client_id", client()); fd.append("text", $("#text").value); fd.append("channel", "portal");
+  for (const f of picked) fd.append("files", f);
+  $("#send").disabled = true; $("#send").textContent = "Envoi";
+  const r = await fetch("/api/cases", { method: "POST", body: fd });
+  $("#send").disabled = false; $("#send").textContent = "Envoyer au cabinet";
+  if (!r.ok) return toast("Erreur d’envoi");
+  const j = await r.json().catch(() => ({}));
+  $("#text").value = ""; picked = []; thumbs(); $("#drawer").classList.remove("on");
+  toast("Demande reçue. Votre comptable vous répondra après vérification");
+  if (j.id) SEL = j.id;
+  refresh(true);
+};
+
+/* ---------- live scanner: camera, A4 frame, crop and scanned look. https or localhost only; elsewhere the phone camera app opens */
+let stream = null, shots = [], scanTarget = null;
+function frameBox() {
+  const st = $("#scanner .stage").getBoundingClientRect(), r = 1.414;
+  let h = st.height * 0.82, w = h / r;
+  if (w > st.width * 0.86) { w = st.width * 0.86; h = w * r; }
+  return { w, h, st };
+}
+function placeFrame() { const { w, h } = frameBox(); Object.assign($("#frame").style, { width: w + "px", height: h + "px" }); }
+async function openScanner(target) {
+  scanTarget = target;
+  if (!(window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { $("#cam").click(); return; }
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false }); }
+  catch (e) { $("#cam").click(); return; }
+  shots = []; $("#strip").innerHTML = ""; $("#sc-done").textContent = "Terminer";
+  $("#vid").srcObject = stream; await $("#vid").play();
+  $("#scanner").classList.add("on"); placeFrame();
+}
+function closeScanner() { if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; $("#scanner").classList.remove("on"); }
+function capture() {
+  const v = $("#vid"), { w, h, st } = frameBox();
+  const s = Math.max(st.width / v.videoWidth, st.height / v.videoHeight);
+  const ox = (v.videoWidth * s - st.width) / 2, oy = (v.videoHeight * s - st.height) / 2;
+  const sx = ((st.width - w) / 2 + ox) / s, sy = ((st.height - h) / 2 + oy) / s, sw = w / s, sh = h / s;
+  const c = document.createElement("canvas"); c.width = Math.round(sw); c.height = Math.round(sh);
+  const g = c.getContext("2d"); g.drawImage(v, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  const img = g.getImageData(0, 0, c.width, c.height), d = img.data, hist = new Uint32Array(256);
+  for (let i = 0; i < d.length; i += 4) { const y = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000 | 0; d[i] = y; hist[y]++; }
+  const n = d.length / 4; let lo = 0, hi = 255, acc = 0;
+  for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc > n * 0.02) { lo = i; break; } }
+  acc = 0; for (let i = 255; i >= 0; i--) { acc += hist[i]; if (acc > n * 0.02) { hi = i; break; } }
+  const k = 255 / Math.max(1, hi - lo);
+  for (let i = 0; i < d.length; i += 4) { const y = Math.max(0, Math.min(255, (d[i] - lo) * k)); d[i] = d[i + 1] = d[i + 2] = y; }
+  g.putImageData(img, 0, 0);
+  $("#flash").style.opacity = 0.8; setTimeout(() => ($("#flash").style.opacity = 0), 120);
+  c.toBlob((b) => {
+    const f = new File([b], `scan_page_${shots.length + 1}_${Date.now()}.jpg`, { type: "image/jpeg" });
+    shots.push(f);
+    $("#strip").insertAdjacentHTML("beforeend", `<img src="${URL.createObjectURL(f)}" alt="Page ${shots.length}">`);
+    $("#sc-done").textContent = `Terminer (${shots.length})`;
+  }, "image/jpeg", 0.9);
+}
+$("#sc-shot").onclick = capture;
+$("#sc-cancel").onclick = closeScanner;
+$("#sc-done").onclick = () => { const s = shots; closeScanner(); if (scanTarget) uploadTo(scanTarget, s); else { picked.push(...s); thumbs(); } };
+window.addEventListener("resize", () => stream && placeFrame());
+
+/* ---------- direct chat with the accountant (a human answers, never the AI) */
+let CHATN = 0, CHATLAST = "", CHATBOOT = true;
+const cday = (iso) => { const d = new Date(iso), t = new Date(); return d.toDateString() === t.toDateString() ? "Aujourd’hui" : d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); };
+const chm = (iso) => new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+const CQ = ["J’ai une question sur ma facture", "Pouvez-vous me rappeler ?", "Merci, bien reçu"];
+async function chatPeek() {
+  if ($("#chat").classList.contains("on")) return chatLoad();
+  try {
+    const { unread } = await (await fetch(`/api/portal/${client()}/chat?peek=1`)).json();
+    if (unread > CHATN && !CHATBOOT) toast("Nouveau message de votre comptable"); CHATBOOT = false;
+    CHATN = unread; $("#chat-n").textContent = unread; $("#chat-n").classList.toggle("on", unread > 0); renderTop();
+  } catch {}
+}
+async function chatLoad() {
+  const { messages } = await (await fetch(`/api/portal/${client()}/chat`)).json();
+  CHATN = 0; $("#chat-n").classList.remove("on"); renderTop();
+  const sig = JSON.stringify(messages); if (sig === CHATLAST) return; CHATLAST = sig;
+  let last = "";
+  $("#cmsgs").innerHTML = messages.length ? messages.map((m) => { const d = cday(m.at), sep = d !== last ? `<div class="cday">${esc(d)}</div>` : ""; last = d;
+    return sep + `<div class="cm ${m.from}"><div class="b" dir="auto">${esc(m.body)}</div><div class="m">${m.from === "accountant" ? `<span class="visa">Visé · ${esc(initials(m.author))}</span>` : ""}${chm(m.at)}${m.from === "client" && m.read ? " · lu" : ""}</div></div>`; }).join("")
+    : `<div class="cempty"><b>Écrivez à votre comptable</b>Une question sur une facture, un délai, un document ? Votre comptable vous répond ici</div>`;
+  $("#cmsgs").scrollTop = $("#cmsgs").scrollHeight;
+}
+function chatOpen() { CHATLAST = ""; $("#chat").classList.add("on"); $("#cq").innerHTML = CQ.map((q) => `<button type="button" data-cq="${esc(q)}">${esc(q)}</button>`).join(""); chatLoad(); setTimeout(() => $("#cbody").focus(), 50); }
+async function chatSend() {
+  const v = $("#cbody").value.trim(); if (!v) return $("#cbody").focus();
+  $("#csend").disabled = true;
+  await fetch(`/api/portal/${client()}/chat`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ body: v }) });
+  $("#csend").disabled = false; $("#cbody").value = ""; chatLoad();
+}
+$("#chat-open").onclick = chatOpen;
+$("#chat-close").onclick = () => $("#chat").classList.remove("on");
+$("#chat").onclick = (e) => { if (e.target === $("#chat")) $("#chat").classList.remove("on"); const q = e.target.closest("[data-cq]"); if (q) { $("#cbody").value = q.dataset.cq; $("#cbody").focus(); } };
+$("#csend").onclick = chatSend;
+$("#cbody").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); chatSend(); } };
+if (location.hash === "#chat") setTimeout(chatOpen, 300);
+
+/* ---------- start */
+async function load() {
+  CLIENTS = await (await fetch("/api/clients")).json();
+  $("#client").innerHTML = CLIENTS.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+  const saved = localStorage.getItem("vigil-client"); if (saved && CLIENTS.some((c) => c.id === saved)) $("#client").value = saved;
+  const name = () => { $("#cname").textContent = (CLIENTS.find((c) => c.id === client()) || {}).name || "Mon espace"; };
+  $("#client").onchange = () => { localStorage.setItem("vigil-client", client()); SEL = null; CHATN = 0; CHATLAST = ""; name(); refresh(true); chatPeek(); };
+  name(); chatPeek(); setInterval(chatPeek, 4000);
+  $("#period").textContent = "Espace client · " + new Date().toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+  await refresh(true); setInterval(() => refresh(false), 4000);
+}
+load();
+</script>
+</body>
+</html>

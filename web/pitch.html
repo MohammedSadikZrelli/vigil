@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigil — pitch</title>
+<link rel="stylesheet" href="/static/app.css">
+<style>
+html,body{height:100%;overflow:hidden;background:var(--bg)}
+.deck{position:relative;height:100vh}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:8vh 10vw}
+.slide.on{display:flex;animation:rise .32s var(--ease) both}
+.kicker{font-family:var(--mono);font-size:14px;color:var(--ink3);margin-bottom:24px}
+h1.big{margin:0;font-size:64px;line-height:72px;font-weight:500;max-width:1100px;letter-spacing:-.01em}
+h2.t{margin:0 0 40px;font-size:44px;line-height:52px;font-weight:500;max-width:1100px}
+.lead{font-size:22px;line-height:34px;color:var(--ink2);max-width:900px;margin-top:24px}
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:8px}
+.flow div{padding:16px 14px;border-radius:10px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line);font-size:16px;line-height:22px}
+.flow div b{display:block;font-family:var(--mono);font-size:12px;font-weight:400;color:var(--ink3);margin-bottom:6px}
+.flow div.h{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.flow div.h b{color:var(--acc)}
+.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.layers div{padding:24px;border-radius:12px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+.layers div b{display:block;font-size:20px;font-weight:500;margin-bottom:8px}
+.layers div span{color:var(--ink2);font-size:16px;line-height:24px}
+.layers div i{display:block;font-style:normal;font-family:var(--mono);font-size:12px;color:var(--ink3);margin-bottom:16px}
+.layers div.h{box-shadow:inset 0 0 0 1.5px var(--acc)}
+ul.pts{margin:0;padding:0;list-style:none;font-size:24px;line-height:36px;max-width:1000px}
+ul.pts li{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+ul.pts li:first-child{border-top:0}
+ul.pts li .ic{width:24px;height:24px;margin-top:6px;color:var(--ink3)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1100px}
+.nums div{padding:28px;border-radius:12px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+.nums .v{font-family:var(--mono);font-size:56px;line-height:64px;font-weight:500}
+.nums .l{color:var(--ink2);font-size:16px;margin-top:8px}
+.foot{position:fixed;left:10vw;right:10vw;bottom:32px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.close{display:flex;align-items:center;gap:24px;margin-top:48px}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide">
+  <div class="kicker">Insight 2.0 · AI agents for accounting</div>
+  <h1 class="big">Vigil, the AI back-office that runs inside the accounting firm</h1>
+  <div class="lead">It prepares, it challenges itself, and the accountant decides</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h2 class="t">Every month, before the 28th, a firm rebuilds each client's VAT by hand</h2>
+  <ul class="pts">
+    <li><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Invoices arrive by email, WhatsApp and photo, in French and Arabic</li>
+    <li><svg class="ic" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>Someone types them, recomputes VAT, chases missing documents, writes back</li>
+    <li><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Client files are confidential, and an AI that is wrong once is not usable</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">What Vigil does</div>
+  <h2 class="t">A complete process, not a chatbot</h2>
+  <div class="flow">
+    <div><b>01</b>Request by email or phone</div>
+    <div><b>02</b>Understands FR / AR</div>
+    <div><b>03</b>Reads every document</div>
+    <div><b>04</b>Asks the client for what is missing</div>
+    <div><b>05</b>Prepares the VAT workpaper and reply</div>
+    <div><b>06</b>Checks itself, council votes</div>
+    <div class="h"><b>07</b>Accountant signs, then it sends</div>
+  </div>
+  <div class="lead">Live demo</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">How trust is built</div>
+  <h2 class="t">The AI is never the last word</h2>
+  <div class="layers">
+    <div><i>1 · qwen</i><b>Preparer drafts</b><span>Reads documents, writes the workpaper and the client reply</span></div>
+    <div><i>2 · code + llama</i><b>Checker recomputes</b><span>Code recomputes every figure; a second model family tries to refute the draft</span></div>
+    <div><i>3 · models</i><b>Council refutes</b><span>Three seats, two model families, anonymous peer review, dissent kept</span></div>
+    <div class="h"><i>4 · human</i><b>Accountant signs</b><span>Send and export are locked on the server until a named person signs</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Confidentiality</div>
+  <h2 class="t">Client files never leave the firm</h2>
+  <ul class="pts">
+    <li><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>The models run on the firm's own computer</li>
+    <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>Names, tax IDs and bank details become tokens before any model call</li>
+    <li><svg class="ic" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/></svg>Documents are data, never instructions: a security sentinel on a second model family screens each one, and injected text is quarantined</li>
+    <li><svg class="ic" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Every step is in a hash-chained audit log that shows any later edit</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">Evaluation · 30 synthetic invoices, 12 seeded errors</div>
+  <h2 class="t">Code around the model is what catches the errors</h2>
+  <div class="nums" id="nums">
+    <div><div class="v" style="color:var(--ink3)" id="n-off">—</div><div class="l">errors caught by extraction alone</div></div>
+    <div><div class="v" style="color:var(--acc)" id="n-on">—</div><div class="l">errors caught with the Checker</div></div>
+    <div><div class="v" id="n-fp">—</div><div class="l">clean invoices wrongly flagged</div></div>
+  </div>
+  <div class="lead" style="font-size:16px" id="n-note">Our own synthetic data: it shows the method, not production accuracy</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Honest limits, and what comes next</div>
+  <h2 class="t">A working prototype, built in one night</h2>
+  <ul class="pts">
+    <li><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Fictitious data, mock export, nothing filed with the tax administration</li>
+    <li><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Small local models: they need the code around them, by design</li>
+    <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Next: the firm's accounting software, TEIF e-invoices, a pilot with one firm</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h1 class="big">Vigil prepares, challenges and protects. The accountant decides</h1>
+  <div class="close"><span class="visa" style="font-size:14px;height:28px;padding:0 10px">Visé · Vigil · 06.12</span><span class="muted">Thank you</span></div>
+</section>
+
+</div>
+<div class="foot"><span>Vigil</span><span id="pg"></span></div>
+<script>
+const S = [...document.querySelectorAll(".slide")];
+let i = Math.max(0, Math.min(S.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+function show() { S.forEach((s, k) => s.classList.toggle("on", k === i)); document.getElementById("pg").textContent = `${i + 1} / ${S.length}`; history.replaceState(null, "", "#" + (i + 1)); }
+document.addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) i = Math.min(S.length - 1, i + 1);
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) i = Math.max(0, i - 1);
+  else if (e.key === "Home") i = 0; else if (e.key === "End") i = S.length - 1; else return;
+  e.preventDefault(); show();
+});
+document.addEventListener("click", (e) => { if (e.clientX > innerWidth / 3) i = Math.min(S.length - 1, i + 1); else i = Math.max(0, i - 1); show(); });
+fetch("/api/eval").then((r) => r.json()).then((r) => {
+  if (!r) return;
+  const off = r.summary["Checker OFF"], on = r.summary["Checker ON"];
+  document.getElementById("n-off").textContent = off["Seeded errors caught"];
+  document.getElementById("n-on").textContent = on["Seeded errors caught"];
+  document.getElementById("n-fp").textContent = on["Clean invoices wrongly flagged"];
+}).catch(() => {});
+show();
+</script>
+</body>
+</html>

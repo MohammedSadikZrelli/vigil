@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vigil · choisir votre espace</title>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23171717'/><path d='M7 12.5l3 3 7-7' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+body{display:block;min-height:100vh;background:var(--bg)}
+.wl{max-width:880px;margin:0 auto;padding:64px 24px}
+.wl .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:500}
+.wl .mark{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.wl h1{font-size:32px;line-height:40px;font-weight:500;margin:48px 0 8px}
+.wl p.lead{color:var(--ink2);margin:0 0 32px;font-size:15px;line-height:24px;max-width:560px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.role{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:inherit;transition:box-shadow .15s}
+.role:hover,.role:focus-visible{box-shadow:inset 0 0 0 1px var(--ink3),0 2px 8px rgba(0,0,0,.05);outline:none}
+.role h2{margin:0;font-size:20px;font-weight:500}
+.role ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px;line-height:22px}
+.role .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--acc)}
+.role .who{font-size:12px;color:var(--ink3);font-family:"IBM Plex Mono",monospace}
+.phone{display:flex;align-items:center;gap:24px;margin-top:16px;padding:20px 24px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.phone img{width:132px;height:132px;flex:none;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line)}
+.phone h3{margin:0 0 4px;font-size:16px;font-weight:500}
+.phone p{margin:0;color:var(--ink2);font-size:14px;line-height:22px;max-width:520px}
+.phone .url{margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink3);overflow-wrap:anywhere}
+@media (max-width:600px){.phone{flex-direction:column;align-items:flex-start}}
+.foot{margin-top:32px;font-size:12px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="wl">
+  <div class="brand"><span class="mark"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Vigil</div>
+  <h1>Qui êtes-vous ?</h1>
+  <p class="lead">Le cabinet et ses clients travaillent sur les mêmes demandes, chacun dans son espace. Rien ne part vers le client sans la signature d’un comptable</p>
+  <div class="roles">
+    <a class="role" href="/cabinet">
+      <span class="who">Cabinet comptable</span>
+      <h2>Je suis comptable</h2>
+      <ul><li>Les agents IA préparent chaque dossier</li><li>Vous vérifiez, corrigez et signez</li><li>Journal d’audit, approbations, analyse d’impact</li></ul>
+      <span class="go">Ouvrir le cabinet →</span>
+    </a>
+    <a class="role" href="/client">
+      <span class="who">Entreprise cliente</span>
+      <h2>Je suis client</h2>
+      <ul><li>Envoyer une demande, scanner une facture</li><li>Voir si chaque demande est complète</li><li>Demander à l’assistant, écrire au comptable</li></ul>
+      <span class="go">Ouvrir mon espace →</span>
+    </a>
+  </div>
+  <div class="phone">
+    <img id="qr" alt="QR code de l’espace client" width="132" height="132">
+    <div><h3>Ouvrir l’espace client sur un téléphone</h3>
+      <p>Scannez ce code avec l’appareil photo. Le client envoie ses factures en les photographiant, et suit ses demandes depuis son téléphone</p>
+      <div class="url" id="purl"></div></div>
+  </div>
+  <div class="foot">Démonstration · données fictives · modèles exécutés sur cet ordinateur</div>
+</div>
+<script>
+document.getElementById("qr").src = "/api/qr?" + Date.now();
+fetch("/api/status").then((r) => r.json()).then((s) => { document.getElementById("purl").textContent = s.portal_url || ""; }).catch(() => {});
+</script>
+</body>
+</html>

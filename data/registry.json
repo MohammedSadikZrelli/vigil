@@ -1,0 +1,127 @@
+{
+  "clients": [
+    {
+      "id": "CL01",
+      "name": "Jasmin Textiles Démo SARL",
+      "mf": "1234567/A/A/M/000",
+      "contact": "Leila Ben Salah",
+      "email": "leila.bensalah@jasmin-demo.tn",
+      "phone": "+216 71 234 567",
+      "lang": "mixed"
+    },
+    {
+      "id": "CL02",
+      "name": "Carthage Bio Démo SA",
+      "mf": "7654321/B/P/M/000",
+      "contact": "Karim Trabelsi",
+      "email": "k.trabelsi@carthagebio-demo.tn",
+      "phone": "+216 73 456 789",
+      "lang": "fr"
+    },
+    {
+      "id": "CL03",
+      "name": "Atelier Médina Démo",
+      "mf": "2468135/C/A/P/000",
+      "contact": "Amel Gharbi",
+      "email": "amel@medina-demo.tn",
+      "phone": "+216 74 111 222",
+      "lang": "ar"
+    },
+    {
+      "id": "CL04",
+      "name": "Sfax Huiles Démo SA",
+      "mf": "3141592/D/A/M/000",
+      "contact": "Mohamed Jaziri",
+      "email": "m.jaziri@sfaxhuiles-demo.tn",
+      "phone": "+216 74 300 410",
+      "lang": "fr",
+      "sector": "Agroalimentaire"
+    },
+    {
+      "id": "CL05",
+      "name": "Sousse Digital Démo SARL",
+      "mf": "2718281/E/A/M/000",
+      "contact": "Nour Hammami",
+      "email": "nour@soussedigital-demo.tn",
+      "phone": "+216 73 220 330",
+      "lang": "fr",
+      "sector": "Services informatiques"
+    },
+    {
+      "id": "CL06",
+      "name": "Nabeul Céramique Démo",
+      "mf": "1618033/F/P/M/000",
+      "contact": "Hela Mansour",
+      "email": "hela@nabeulceramique-demo.tn",
+      "phone": "+216 72 285 190",
+      "lang": "ar",
+      "sector": "Artisanat"
+    },
+    {
+      "id": "CL07",
+      "name": "Gabès Transport Démo SARL",
+      "mf": "1414213/G/A/M/000",
+      "contact": "Yassine Belhadj",
+      "email": "y.belhadj@gabestransport-demo.tn",
+      "phone": "+216 75 270 880",
+      "lang": "mixed",
+      "sector": "Transport"
+    },
+    {
+      "id": "CL08",
+      "name": "Monastir Santé Démo",
+      "mf": "1732050/H/P/C/000",
+      "contact": "Dr Rim Saidi",
+      "email": "rim.saidi@monastirsante-demo.tn",
+      "phone": "+216 73 460 120",
+      "lang": "fr",
+      "sector": "Santé"
+    },
+    {
+      "id": "CL09",
+      "name": "Bizerte Marine Démo SA",
+      "mf": "2236067/J/A/M/000",
+      "contact": "Sami Chebbi",
+      "email": "s.chebbi@bizertemarine-demo.tn",
+      "phone": "+216 72 431 560",
+      "lang": "fr",
+      "sector": "Pêche et aquaculture"
+    },
+    {
+      "id": "CL10",
+      "name": "Kasserine Agri Démo",
+      "mf": "2645751/K/P/M/000",
+      "contact": "Fatma Ouni",
+      "email": "fatma.ouni@kasserineagri-demo.tn",
+      "phone": "+216 77 474 210",
+      "lang": "ar",
+      "sector": "Agriculture"
+    }
+  ],
+  "suppliers": [
+    {
+      "name": "Sahel Fils et Fibres Démo SARL",
+      "mf": "1111222/K/A/M/000"
+    },
+    {
+      "name": "Cap Bon Emballages Démo SA",
+      "mf": "3333444/L/A/M/000"
+    },
+    {
+      "name": "Djerba Logistique Démo",
+      "mf": "5555666/M/P/C/000"
+    },
+    {
+      "name": "Kairouan Informatique Démo SARL",
+      "mf": "7777888/N/A/C/000"
+    },
+    {
+      "name": "Bizerte Énergie Services Démo",
+      "mf": "9999000/P/A/M/000"
+    },
+    {
+      "name": "Tozeur Fournitures Démo",
+      "mf": "2222333/R/B/N/000"
+    }
+  ]
+}

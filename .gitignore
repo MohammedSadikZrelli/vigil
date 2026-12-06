@@ -1,0 +1,35 @@
+# secrets: never in the repository
+.env
+*api key*
+*api_key*
+*apikey*
+*secret*
+!.env.example
+
+# local data: database, model answer cache, uploads, exports, audit anchor (rebuild with scripts/warmup.py)
+store/
+*.db
+*.sqlite
+pic/
+
+# build, logs, archives, tools
+dist/
+*.zip
+*.log
+logs/
+*.exe
+
+# python
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# backup video recordings
+videos/
+
+# documents that are not our source (organizers' mission file, older exported deck)
+/INSIGHT 2.0 - Cahier des charges (Mission File).pdf
+/Vigil Maker-Checker AI for Tunisian Accounting Firms.pdf
