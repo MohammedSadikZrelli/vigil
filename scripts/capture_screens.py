@@ -103,6 +103,18 @@ def main():
             pg.wait_for_selector('a[href*="fmt=csv"]')
             check("A")
 
+            # the client's side of request A, at phone size: status, documents, the signed reply
+            client_a = rd.api(f"/api/cases/{cid}")["summary"]["client_id"]
+            ph = b.new_page(viewport={"width": 412, "height": 880}, device_scale_factor=3, locale="fr-FR")
+            ph.goto(rd.B + "/client")
+            ph.wait_for_selector("#client option", state="attached")
+            ph.select_option("#client", client_a)
+            ph.wait_for_timeout(2500)
+            ph.screenshot(path=str(IMG / "portal.png"))
+            print("  docs/img/portal.png")
+            ph.close()
+            check("portal")
+
             pg.click('.navitem[data-page="dashboard"]')
             pg.wait_for_selector('[data-demo="B"]')
             pg.click('[data-demo="B"]')

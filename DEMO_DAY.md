@@ -27,18 +27,18 @@ the fallbacks.
 
 | Time | Part | Screen |
 |---|---|---|
-| 0:00–1:25 | Title, problem, what Vigil does | slides 1–3 |
-| 1:25–5:25 | Live demo | slide 4, then laptop tabs 1 and 2 |
-| 5:25–6:40 | Agentic design; confidentiality and human validation | slides 5, 6 |
-| 6:40–7:30 | Messy documents; measured impact | slides 7, 8 |
-| 7:30–8:00 | Pilot and close | slide 9 |
+| 0:00–1:10 | Title, problem, what Vigil does | slides 1–3 |
+| 1:10–5:10 | Live demo | slide 4, then laptop tabs 1 and 2 |
+| 5:10–6:55 | Two screens; agentic design; who can do what | slides 5, 6, 7 |
+| 6:55–7:35 | Messy documents; measured impact | slides 8, 9 |
+| 7:35–8:00 | Pilot and close | slide 10 |
 
-### 0:00–1:25 Problem and task
+### 0:00–1:10 Problem and task
 Say: "Every month, before the 28th, a firm collects each client's invoices by email, WhatsApp and photo, types them,
 recomputes the VAT, chases the missing sales summary and writes back. Vigil takes that preparation off the accountant's
 desk, up to the signature. The accountant still decides."
 
-### 1:25–5:25 Live demo (click order; step times below are from the older plan, follow the times in `docs/PITCH_SCRIPT.md`)
+### 1:10–5:10 Live demo (click order; step times below are from the older plan, follow the times in `docs/PITCH_SCRIPT.md`)
 Click **Réinitialiser la démo** before starting. Keep the order A, B, D, C, then the photo: the recorded answers match
 this order; another order makes the models run live (2 to 5 minutes per request).
 
@@ -66,12 +66,12 @@ enregistrée'. A new document runs live and takes 2 to 5 minutes."
 7. **(5:00–5:30) Audit.** Journal d’audit > **Vérifier la chaîne**: valid, "conforme à l’ancre locale".
    **Altérer cet enregistrement** > Vérifier: invalid, record named. Say: "local anchor, not an external one".
 
-### 7:05–7:30 Measured impact (slide 8)
+### 7:15–7:35 Measured impact (slide 9)
 Only numbers from `docs/IMPACT_MEASURE.md`. If the table is not filled: "We have not timed it yet on real files; here is
 the protocol and what we measured on three demo cases: [TO MEASURE]." Evaluation: "on our own 30 synthetic invoices,
 also used for tuning, the code checks catch 12 of 12 seeded errors with no false alarm on 18 clean ones."
 
-### 6:00–6:40 Confidentiality, validation (slide 6), pilot (slide 9)
+### 6:10–6:55 Confidentiality, validation (slide 7), pilot (slide 10)
 "The four models run on this laptop; names, tax IDs and bank details become tokens before any text model call. Photos
 are read unmasked by the local vision model. Four gates need a named accountant: document request, decision, send,
 export. The agent never sends, signs or exports. A pilot needs logins, a data agreement, encrypted storage and a

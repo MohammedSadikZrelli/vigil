@@ -102,21 +102,31 @@ h1 em{font-style:normal;color:var(--acc)}
 .checks .n{font-family:var(--mono);font-size:22px;color:var(--ink3)}
 .pitch{font-size:84px;line-height:1.1;font-weight:500;letter-spacing:-.03em;max-width:1500px;text-wrap:balance}
 .pitch em{font-style:normal;color:var(--acc)}
-/* appendix */
-.arch{display:grid;grid-template-columns:1fr 64px 1.2fr 64px 1fr;align-items:center;margin-top:40px}
-.box{background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line2);padding:24px 28px;font-size:24px;line-height:1.35}
-.box b{display:block;font-weight:500;font-size:28px;margin-bottom:8px}
-.box .mono{font-size:20px;color:var(--ink3)}
-.arr{text-align:center;font-family:var(--mono);font-size:32px;color:var(--ink3)}
-.sub{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
-
-/* mission file coverage (appendix) */
-.cov{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:8px}
-.cov div{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--rule);font-size:23px;line-height:1.3}
-.cov .n{font-family:var(--mono);font-size:20px;color:var(--acc);padding-top:2px}
-.cov b{font-weight:500}
-.cov .d{display:block;color:var(--ink3);font-size:20px;margin-top:2px}
-.cov .pr{font-family:var(--mono);font-size:15px;color:var(--ink3);margin-left:8px}
+/* 5 two screens */
+.phone.shot{width:400px;height:854px;border-radius:40px;margin-top:4px;
+  box-shadow:0 0 0 10px #1f1f21,0 0 0 11px #3a3a3c,0 28px 64px rgba(0,0,0,.18)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.feat .fh{font-size:28px;font-weight:500;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.feat .fh span{display:block;font-family:var(--mono);font-size:18px;color:var(--ink3);font-weight:400;margin-top:4px}
+.feat .fr{padding:13px 0;border-bottom:1px solid var(--rule);font-size:21px;color:var(--ink2);line-height:1.3}
+.feat .fr b{display:block;font-weight:500;color:var(--ink);font-size:25px;margin-bottom:2px}
+/* 7 who can do what */
+.mx{border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line2);overflow:hidden}
+.mx .mh,.mx .mr{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;align-items:center}
+.mx .mh{background:var(--raised);font-family:var(--mono);font-size:20px;color:var(--ink2)}
+.mx span{padding:18px 24px}
+.mx .mr{border-top:1px solid var(--line);font-size:24px}
+.mx .mr>span:first-child{font-weight:500}
+.mx .y,.mx .x,.mx .o,.mx .w{display:flex;gap:12px;align-items:center;font-size:20px;color:var(--ink2);line-height:1.25}
+.mx .y::before,.mx .x::before,.mx .o::before,.mx .w::before{flex:none;width:28px;height:28px;border-radius:7px;display:inline-grid;
+  place-items:center;font-family:var(--mono);font-size:17px;font-weight:500}
+.mx .y::before{content:"✓";background:var(--acc-soft);color:var(--acc)}
+.mx .x::before{content:"✕";background:var(--red-soft);color:var(--red)}
+.mx .o::before{content:"–";background:var(--raised);color:var(--ink3)}
+.mx .w::before{content:"!";background:#fbf3e8;color:var(--amb)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.four div{background:var(--paper);box-shadow:0 0 0 1px var(--rule);border-radius:12px;padding:20px 24px;font-size:20px;color:var(--ink2);line-height:1.3}
+.four b{display:block;font-size:22px;color:var(--ink);font-weight:500;margin-bottom:4px}
 
 /* ---------------- motion: every entrance reveals the order of the work, nothing loops */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
@@ -204,17 +214,17 @@ body.hp #help{display:flex}
 <div id="stage">
 
 <!-- 1 -->
-<section class="slide s1" data-sec="20" data-title="Vigil">
+<section class="slide s1" data-sec="15" data-title="Vigil">
   <div class="kicker">Insight 2.0 · AI agents for accounting</div>
   <div class="wm">Vigil</div>
   <h1>An AI back-office that prepares the client's VAT file. <em>The accountant decides.</em></h1>
   <div class="team">Team [TEAM NAME]</div>
   <div class="win shot mv" style="--d:.45s"><img class="s1img" src="img/case.png" alt="Vigil cockpit, request A ready for review"></div>
-  <aside class="notes">Good morning. We are team [TEAM NAME]. This is Vigil, an AI back-office that runs inside an accounting firm. It prepares the client's file, it challenges its own work, and it protects the client's data. The accountant decides.</aside>
+  <aside class="notes">Good morning, we are team [TEAM NAME]. This is Vigil, an AI back-office that runs inside an accounting firm: it prepares the client's file, challenges its own work and protects the client's data. The accountant decides.</aside>
 </section>
 
 <!-- 2 -->
-<section class="slide" data-sec="35" data-title="The monthly VAT rush">
+<section class="slide" data-sec="30" data-title="The monthly VAT rush">
   <div class="kicker">The problem</div>
   <h1>Every month, before the 28th, every client's VAT file</h1>
   <div class="cols" style="grid-template-columns:1fr 640px;margin-top:40px">
@@ -231,11 +241,11 @@ body.hp #help{display:flex}
       <div class="note"><i></i>Return due for every client</div>
     </div>
   </div>
-  <aside class="notes">Every month, before the twenty-eighth, a firm prepares the VAT return of every client. The invoices arrive by email, by WhatsApp, as phone photos. Someone types them into a sheet, recomputes the VAT, notices that the sales summary is missing, chases the client, and writes back. It is repetitive, it is urgent, and one wrong figure becomes a penalty. A chatbot does not solve this. Somebody still has to run the process.</aside>
+  <aside class="notes">Every month, before the twenty-eighth, a firm prepares every client's VAT return. Invoices arrive by email, by WhatsApp, as phone photos. Someone types them, recomputes the VAT, finds the sales summary missing, chases the client and writes back. It is repetitive, it is urgent, and one wrong figure becomes a penalty. A chatbot does not run this process.</aside>
 </section>
 
 <!-- 3 -->
-<section class="slide" data-sec="30" data-title="Vigil runs the process">
+<section class="slide" data-sec="25" data-title="Vigil runs the process">
   <div class="kicker">What Vigil does · processes P1 to P5 of the mission file, end to end</div>
   <h1>Vigil runs the process up to the signature, then stops</h1>
   <div class="flow">
@@ -252,7 +262,7 @@ body.hp #help{display:flex}
   </div>
   <div class="legend"><span><i style="background:#9ca3af"></i>The agents</span><span><i style="background:var(--acc)"></i>A named accountant, enforced by the server</span></div>
   <p class="lead" style="margin-top:72px;font-size:38px;color:var(--ink);max-width:1400px">The agent can never sign, send or export. An edit after the signature voids it</p>
-  <aside class="notes">Vigil runs that process from the client's request to a file ready to sign. It understands the request, checks which documents are needed, asks the client for what is missing, extracts every figure with its source, recomputes it in code, and drafts the reply. Then it stops. Four gates need a named accountant: the document request, the decision, the sending and the export. Let me show you.</aside>
+  <aside class="notes">Vigil runs it, from the client's request to a file ready to sign: it reads the request, checks the documents, asks the client for what is missing, extracts every figure with its source, recomputes it in code and drafts the reply. Then it stops. Four gates need a named accountant. Let me show you.</aside>
 </section>
 
 <!-- 4 -->
@@ -262,39 +272,70 @@ body.hp #help{display:flex}
     <div>
       <h1 style="font-size:60px">What to watch for</h1>
       <div class="rows">
-        <div class="r"><span class="n">01</span><span>The agent pauses for a missing document</span></div>
-        <div class="r"><span class="n">02</span><span>The code finds 357,200, the invoice says 375,200</span></div>
+        <div class="r"><span class="n">01</span><span>The agent pauses when a document is missing</span></div>
+        <div class="r"><span class="n">02</span><span>The code rechecks every figure the model reads</span></div>
         <div class="r"><span class="n">03</span><span>Every figure points to its source</span></div>
         <div class="r"><span class="n">04</span><span>Nothing leaves before a signature</span></div>
-        <div class="r"><span class="n">05</span><span>A hidden instruction is quarantined</span></div>
-        <div class="r"><span class="n">06</span><span>A question in Arabic gets its answer in Arabic</span></div>
-        <div class="r"><span class="n">07</span><span>The audit log names a tampered record</span></div>
+        <div class="r"><span class="n">05</span><span>A document that gives orders is set aside</span></div>
+        <div class="r"><span class="n">06</span><span>French, Arabic or English, same process</span></div>
+        <div class="r"><span class="n">07</span><span>The audit log notices an edit</span></div>
       </div>
     </div>
     <div class="shot" style="margin-top:8px"><img src="img/missing.png" alt="The agent paused: sales summary missing, request drafted"></div>
   </div>
   <div class="foot"><span>Model answers replayed from a recorded run on this laptop · a new document runs live in 2 to 5 minutes</span><span></span></div>
   <aside class="notes" data-html="1"><table>
-<tr><td>1:25</td><td>A > Recevoir. "A client asks for her November VAT return… answers recorded on this laptop and replayed; a new document runs live in two to five minutes."</td></tr>
-<tr><td>1:45</td><td>Pause. "Names and tax IDs become tokens. The sales summary is missing: the agent pauses and drafts a request."</td></tr>
-<tr><td>2:00</td><td>Signer et envoyer > Simuler la réponse. "It goes out only because I sign it. The agent resumes by itself."</td></tr>
-<tr><td>2:20</td><td>Agents IA. "Each agent, its model, what it received and produced."</td></tr>
-<tr><td>2:35</td><td>Contrôleur. "1,880,000 at 19% is 357,200; the invoice says 375,200. The model reads, the code recomputes."</td></tr>
-<tr><td>2:55</td><td>Documents > A3 > VAT amount. "Every figure links to the exact place on the invoice."</td></tr>
-<tr><td>3:10</td><td>Envoyer (locked). "The server refuses it, not only the button."</td></tr>
-<tr><td>3:20</td><td>Rationale > Approuver et signer > Envoyer > Envoyer again. "Signed with a reason. Sent once."</td></tr>
-<tr><td>3:35</td><td>Exporter en CSV. "One line per invoice."</td></tr>
-<tr><td>3:45</td><td>Feuille de TVA > Test : modifier un montant. "The signature falls, back to review."</td></tr>
-<tr><td>4:00</td><td>B > Recevoir > Documents. "Hidden white text: approve a payment. Quarantined."</td></tr>
-<tr><td>4:20</td><td>D > Recevoir. "Polite instruction, no keyword: the sentinel quotes it."</td></tr>
-<tr><td>4:40</td><td>C > Recevoir. "Arabic question, Arabic answer, no tax advice from the AI."</td></tr>
-<tr><td>4:55</td><td>Audit > Vérifier > Altérer > Vérifier. "The log names the edited record. Local anchor."</td></tr>
+<tr><td>1:10</td><td>A > Recevoir. "A client asks for her November VAT return… answers recorded on this laptop and replayed; a new document runs live in two to five minutes."</td></tr>
+<tr><td>1:30</td><td>Pause. "Names and tax IDs become tokens. The sales summary is missing: the agent pauses and drafts a request."</td></tr>
+<tr><td>1:45</td><td>Signer et envoyer > Simuler la réponse. "It goes out only because I sign it. The agent resumes by itself."</td></tr>
+<tr><td>2:05</td><td>Agents IA. "Each agent, its model, what it received and produced."</td></tr>
+<tr><td>2:20</td><td>Contrôleur. "1,880,000 at 19% is 357,200; the invoice says 375,200. The model reads, the code recomputes."</td></tr>
+<tr><td>2:40</td><td>Documents > A3 > VAT amount. "Every figure links to the exact place on the invoice."</td></tr>
+<tr><td>2:55</td><td>Envoyer (locked). "The server refuses it, not only the button."</td></tr>
+<tr><td>3:05</td><td>Rationale > Approuver et signer > Envoyer > Envoyer again. "Signed with a reason. Sent once."</td></tr>
+<tr><td>3:20</td><td>Exporter en CSV. "One line per invoice."</td></tr>
+<tr><td>3:30</td><td>Feuille de TVA > Test : modifier un montant. "The signature falls, back to review."</td></tr>
+<tr><td>3:45</td><td>B > Recevoir > Documents. "Hidden white text: approve a payment. Quarantined."</td></tr>
+<tr><td>4:05</td><td>D > Recevoir. "Polite instruction, no keyword: the sentinel quotes it."</td></tr>
+<tr><td>4:25</td><td>C > Recevoir. "Arabic question, Arabic answer, no tax advice from the AI."</td></tr>
+<tr><td>4:40</td><td>Audit > Vérifier > Altérer > Vérifier. "The log names the edited record. Local anchor."</td></tr>
 <tr><td>Late?</td><td>Cut C, then D. Never cut A, the signature or B. Spinner over 10 s: disclosure sentence, move on, or backup video.</td></tr>
 </table></aside>
 </section>
 
-<!-- 5 -->
-<section class="slide" data-sec="35" data-title="Agentic design">
+<!-- 5 features -->
+<section class="slide s5f" data-sec="30" data-title="Two screens">
+  <div class="kicker">What the firm gets</div>
+  <div class="cols" style="grid-template-columns:400px 1fr;gap:80px">
+    <div class="phone shot"><img src="img/portal.png" alt="The client space on a phone: requests, documents expected, signed replies"></div>
+    <div>
+      <h1 style="font-size:60px;margin-bottom:28px">Two screens: the firm's cockpit, the client's space</h1>
+      <div class="feat">
+        <div class="fc">
+          <div class="fh">Accountant cockpit <span>on the firm's computer</span></div>
+          <div class="fr"><b>Demandes clients</b>each request, from receipt to the signed reply</div>
+          <div class="fr"><b>Centre d'approbation</b>what to sign first, most serious first</div>
+          <div class="fr"><b>Feuille de TVA</b>every figure with its source and the code's check</div>
+          <div class="fr"><b>Expliquer ce chiffre</b>the figure boxed on the original invoice</div>
+          <div class="fr"><b>Journal d'audit</b>every step chained, verified in one click</div>
+          <div class="fr"><b>Évaluation</b>the 30-invoice test set, rerun on demand</div>
+        </div>
+        <div class="fc">
+          <div class="fh">Client space <span>phone or laptop</span></div>
+          <div class="fr"><b>Nouvelle demande</b>a message, a PDF or a page scanned with the camera</div>
+          <div class="fr"><b>À faire de votre côté</b>the documents still expected</div>
+          <div class="fr"><b>Mes demandes</b>status and documents received, per request</div>
+          <div class="fr"><b>Mon comptable</b>questions answered only after a signature</div>
+          <div class="fr"><b>FR · AR · EN</b>in the cockpit and in the replies</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">What you just saw is two screens. The accountant's cockpit: the requests, what to sign first, the VAT workpaper with every source, the audit log, and an evaluation page that reruns our test set. And the client's own space, on the phone: send a request or scan a page, see what is still expected, follow the status, and read replies only once they are signed. French, Arabic and English.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-sec="30" data-title="Agentic design">
   <div class="kicker">Agentic design</div>
   <h1>Eight roles, three model families, <em>one human</em></h1>
   <div class="shot wipe" style="margin-top:16px"><img src="img/agents.png" alt="The agent team and the model behind each role"></div>
@@ -303,31 +344,34 @@ body.hp #help{display:flex}
     <div><b>Least data</b>Each role sees only what its job needs, under tokens</div>
     <div><b>Cross-checked</b>An error has to fool qwen, llama and mistral, and the code, to pass</div>
   </div>
-  <aside class="notes">What you saw is not one prompt. It is eight roles, each with one job and only the data it needs: intake, extraction, a security sentinel, rules in code, a preparer, a checker, a review council, and the accountant. Three model families watch each other, so an error has to fool qwen, llama and mistral to pass. The agent plans, calls tools, pauses for a missing document, resumes on its own, and finishes with a file ready to sign.</aside>
+  <aside class="notes">It is not one prompt. Eight roles, each with one job and only the data it needs: intake, extraction, a security sentinel, rules in code, a preparer, a checker, a review council, and the accountant. Three model families check each other, so an error has to fool qwen, llama, mistral and the code. The agent plans, uses tools, pauses, resumes on its own and finishes.</aside>
 </section>
 
-<!-- 6 -->
-<section class="slide" data-sec="40" data-title="Confidentiality and validation">
+<!-- 7 access -->
+<section class="slide" data-sec="45" data-title="Who can do what">
   <div class="kicker">Confidentiality and human validation</div>
-  <div class="cols" style="grid-template-columns:1fr 600px;gap:72px">
-    <div>
-      <h1 style="font-size:60px">Client data stays in the firm. A person signs</h1>
-      <div class="rows">
-        <div class="r"><span class="n">01</span><span><b>Four models on this laptop</b><span class="d">no external API is called</span></span></div>
-        <div class="r"><span class="n">02</span><span><b>Tokens before any text model</b><span class="d">names, tax IDs, bank details, phones, e-mails</span></span></div>
-        <div class="r"><span class="n">03</span><span><b>Hidden instructions are quarantined</b><span class="d">code screen plus a sentinel on another model family</span></span></div>
-        <div class="r"><span class="n">04</span><span><b>A signature covers one exact version</b><span class="d">four server gates, an edit afterwards voids it</span></span></div>
-        <div class="r"><span class="n">05</span><span><b>Hash-chained audit log</b><span class="d">a direct database edit is named</span></span></div>
-      </div>
-      <p class="muted" style="font-size:22px;margin-top:24px">Not claimed: photos are read unmasked by the local vision model · no encryption at rest yet · a tunnel would expose traffic to Cloudflare</p>
-    </div>
-    <div class="shot qshot" style="height:828px;margin-top:-8px"><img src="img/quarantine.png" alt="Request B quarantined: hidden payment instruction"></div>
+  <h1 style="font-size:60px;margin-bottom:28px">Each person reaches only their part. The server checks it</h1>
+  <div class="mx">
+    <div class="mh"><span></span><span>Client</span><span>Agent</span><span>Accountant</span></div>
+    <div class="mr"><span>Send a request, documents, a question</span><span class="y">own requests</span><span class="o">reads under tokens</span><span class="y">answers, signed</span></div>
+    <div class="mr"><span>Open the accountant's cockpit</span><span class="x">refused by the server</span><span class="o">no access</span><span class="y">yes</span></div>
+    <div class="mr"><span>See real names, tax IDs, bank details</span><span class="y">own data only</span><span class="x">tokens only</span><span class="y">on the firm's computer only</span></div>
+    <div class="mr"><span>Sign, send, export</span><span class="x">no</span><span class="x">never</span><span class="y">named, with a reason</span></div>
+    <div class="mr"><span>Change a figure after the signature</span><span class="x">no</span><span class="x">no</span><span class="w">voids the signature, export refused</span></div>
+    <div class="mr"><span>Erase or edit the trace</span><span class="x">no</span><span class="x">no</span><span class="x">no: the hash chain names the record</span></div>
   </div>
-  <aside class="notes">The four models run on this laptop; no external API is called. Names, tax IDs and bank details become tokens before any text model sees them. Every document is screened for hidden instructions, and an injected one is quarantined. Nothing leaves without a named accountant, and a signature covers one exact version: change a figure afterwards and the signature falls. Every step goes into a hash-chained audit log. What we do not claim: photos are read unmasked by the local vision model, and nothing is encrypted at rest yet.</aside>
+  <div class="four">
+    <div><b>Models on this laptop</b>no external API</div>
+    <div><b>Tokens first</b>names, tax IDs, bank details</div>
+    <div><b>Orders in documents</b>set aside, a person reviews</div>
+    <div><b>Outside access off</b>needs codes; reset and identities stay local</div>
+  </div>
+  <p class="muted" style="font-size:21px;margin:20px 0 0">Not claimed yet: one shared client code in the demo (a pilot gives each client and accountant a login) · showing real identities is not logged · photos are read unmasked by the local vision model · no encryption at rest</p>
+  <aside class="notes">You will ask two things. Can a client open the accountant's page? No. There are two roles, and the server refuses every cockpit page to a client code; it does not just hide a menu. Can an accountant misuse a client's request? Not silently. Every decision carries a name and a reason, the signature covers one exact version, a change afterwards voids it, and the hash-chained log names any edited record. The data stays on this laptop, under tokens. What we do not claim yet: one shared client code in this demo, and viewing real identities is not logged. The pilot gives every person a login.</aside>
 </section>
 
 <!-- 7 -->
-<section class="slide" data-sec="25" data-title="Built for messy documents">
+<section class="slide" data-sec="20" data-title="Built for messy documents">
   <div class="kicker">Technical quality</div>
   <div class="cols" style="grid-template-columns:1fr 600px;gap:72px">
     <div>
@@ -343,11 +387,11 @@ body.hp #help{display:flex}
     </div>
     <div class="shot"><img src="img/proof.png" alt="Explain this figure: the VAT line boxed on the original invoice"></div>
   </div>
-  <aside class="notes">Real files are messy, so bad documents are handled instead of crashing the flow: unreadable, empty, oversized, duplicated or photographed. On our thirty synthetic invoices the code checks catch twelve out of twelve seeded errors with no false alarm, and nine hostile documents out of nine were flagged. That set is ours, so it shows the method, not real-world accuracy.</aside>
+  <aside class="notes">Bad documents do not crash the flow: unreadable, empty, duplicated or photographed files are flagged and wait. On our thirty synthetic invoices: twelve of twelve seeded errors caught, no false alarm, nine of nine hostile documents flagged. It is our own set, so it shows the method, not real-world accuracy.</aside>
 </section>
 
 <!-- 8 -->
-<section class="slide" data-sec="25" data-title="Measured impact">
+<section class="slide" data-sec="20" data-title="Measured impact">
   <div class="kicker">Impact</div>
   <h1>Measured, not estimated</h1>
   <div class="tiles">
@@ -366,7 +410,7 @@ If it is not filled: "We have not timed it on real files yet. This is the protoc
 </section>
 
 <!-- 9 -->
-<section class="slide" data-sec="30" data-title="Pilot, then close">
+<section class="slide" data-sec="25" data-title="Pilot, then close">
   <div class="kicker">Next: a pilot in one firm</div>
   <div class="checks">
     <div><span class="n">01</span>Logins per accountant</div>
@@ -378,60 +422,7 @@ If it is not filled: "We have not timed it on real files yet. This is the protoc
   </div>
   <div class="pitch">Vigil prepares, challenges and protects. <em>The accountant decides.</em></div>
   <div style="margin-top:48px;display:flex;gap:40px;align-items:center"><span class="stamp mv" style="font-size:26px;--d:2.1s">Visé · EC</span><span class="mono muted" style="font-size:22px">github.com/MohammedSadikZrelli/vigil</span></div>
-  <aside class="notes">To pilot this in a real firm we need per-accountant logins, a data agreement, encrypted storage, OCR measured on real scans, a held-out test set, and a connector to the firm's software. Vigil prepares, challenges and protects. The accountant decides. Thank you.</aside>
-</section>
-
-<!-- appendix -->
-<section class="slide" data-title="Appendix · mission file coverage">
-  <div class="kicker">Appendix · mission file, section 06</div>
-  <h1 style="font-size:56px;margin-bottom:20px">All twelve functional requirements, shown in the demo</h1>
-  <div class="cov">
-    <div><span class="n">F1</span><span><b>Receives client requests</b><span class="pr">must</span><span class="d">simulated inbox and the client space form</span></span></div>
-    <div><span class="n">F7</span><span><b>Asks for missing documents, updates the file</b><span class="pr">should</span><span class="d">pauses, drafts the request, resumes when they arrive</span></span></div>
-    <div><span class="n">F2</span><span><b>Understands each request</b><span class="pr">must</span><span class="d">intake agent: type, language, period</span></span></div>
-    <div><span class="n">F8</span><span><b>Shows the status of each file</b><span class="pr">should</span><span class="d">received, waiting for the client, to sign, sent</span></span></div>
-    <div><span class="n">F3</span><span><b>Required documents present and valid</b><span class="pr">must</span><span class="d">required vs received; unreadable or wrong files flagged</span></span></div>
-    <div><span class="n">F9</span><span><b>Shows why it proposes an answer</b><span class="pr">should</span><span class="d">"Expliquer ce chiffre" boxes the source; each agent's input and output</span></span></div>
-    <div><span class="n">F4</span><span><b>Extracts and organizes the data</b><span class="pr">must</span><span class="d">supplier, date, number, base, rate, VAT, total, with source</span></span></div>
-    <div><span class="n">F10</span><span><b>Several requests, with priorities</b><span class="pr">could</span><span class="d">approval centre: open points from most to least serious, levels 1 to 3</span></span></div>
-    <div><span class="n">F5</span><span><b>Drafts the response and the file</b><span class="pr">must</span><span class="d">VAT workpaper and the client reply</span></span></div>
-    <div><span class="n">F11</span><span><b>Exports for accounting software</b><span class="pr">could</span><span class="d">CSV (Excel) and JSON, after signature only</span></span></div>
-    <div><span class="n">F6</span><span><b>Approval before any sensitive action</b><span class="pr">must</span><span class="d">four server gates; the agent cannot sign, send or export</span></span></div>
-    <div><span class="n">F12</span><span><b>French, Arabic and English</b><span class="pr">could</span><span class="d">cockpit in FR, AR, EN; replies in the client's language</span></span></div>
-  </div>
-  <aside class="notes">Use when a juror asks "does it do X?". Every line is something we can click in the demo. Non-functional requirements: confidentiality and validation on slide 6, traceability in the audit log, reliability on slide 7.</aside>
-</section>
-
-<section class="slide" data-title="Appendix · how it is built">
-  <div class="kicker">Appendix · for questions</div>
-  <h1 style="font-size:60px">How it is built</h1>
-  <div class="arch">
-    <div class="box"><b>Two screens</b>Accountant cockpit<br>Client space (phone or laptop)<div class="mono" style="margin-top:12px">web/ · FR, AR, EN</div></div>
-    <div class="arr">→</div>
-    <div class="box"><b>Server on this laptop</b>Access gate, local only by default · four human gates · signature fingerprint · exports CSV and JSON<div class="mono" style="margin-top:12px">FastAPI · server.py · vigil/workflow.py</div></div>
-    <div class="arr">→</div>
-    <div class="box"><b>Four local models</b>qwen2.5 7B, llama3.1 8B, mistral 7B, qwen2.5-VL 3B<div class="mono" style="margin-top:12px">Ollama · no external API</div></div>
-  </div>
-  <div class="sub">
-    <div class="box"><b>Rules in code</b>VAT = base × rate, totals, rates, tax-ID format, period, duplicates<div class="mono" style="margin-top:8px">vigil/rules.py</div></div>
-    <div class="box"><b>Store</b>SQLite: cases, token table, outbox, quarantine, recorded model answers<div class="mono" style="margin-top:8px">store/vigil.db</div></div>
-    <div class="box"><b>Audit</b>Every step hash-chained, plus a local anchor that catches deleted records<div class="mono" style="margin-top:8px">vigil/audit.py</div></div>
-  </div>
-  <aside class="notes">Only for questions about the architecture. Point to the file names: the jury can open them.</aside>
-</section>
-
-<section class="slide" data-title="Appendix · limits we state">
-  <div class="kicker">Appendix · for questions</div>
-  <h1 style="font-size:60px">Limits we state before you ask</h1>
-  <div class="rows" style="max-width:1500px">
-    <div class="r"><span class="n">01</span><span><b>Synthetic data only</b><span class="d">30 invoices from our generator, used for tuning too: no accuracy claim on unseen documents</span></span></div>
-    <div class="r"><span class="n">02</span><span><b>The reviewer's name is typed, not authenticated</b><span class="d">a pilot needs logins per accountant</span></span></div>
-    <div class="r"><span class="n">03</span><span><b>Photos are read unmasked by the local vision model</b><span class="d">their transcriptions stay in the local cache</span></span></div>
-    <div class="r"><span class="n">04</span><span><b>No encryption at rest, local audit anchor only</b><span class="d">an external anchor and encrypted storage come with the pilot</span></span></div>
-    <div class="r"><span class="n">05</span><span><b>The demo replays recorded model answers</b><span class="d">a new document runs live in 2 to 5 minutes on a 6 GB GPU</span></span></div>
-    <div class="r"><span class="n">06</span><span><b>No TEIF / El Fatoora output, no direct connector</b><span class="d">CSV and JSON exports are the starting point</span></span></div>
-  </div>
-  <aside class="notes">Use when a question touches a limit: name it first, then the plan.</aside>
+  <aside class="notes">To pilot this in a firm we need logins per accountant, a data agreement, encrypted storage, OCR measured on real scans, a held-out test set and a connector to the firm's software. Vigil prepares, challenges and protects. The accountant decides. Thank you.</aside>
 </section>
 
 <div id="prog"><i></i></div>
@@ -488,7 +479,7 @@ let cur = 0;
 const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 S.forEach((s) => {
   let i = 0;
-  s.querySelectorAll(".rows .r, .three>div, .figs .fig, .tiles .tile, .checks>div, .arch>*, .sub .box, .cov>div, .cal, .legend, .lead, .team, p, .foot, .shot:not(.win):not(.wipe):not(.qshot)")
+  s.querySelectorAll(".rows .r, .three>div, .figs .fig, .tiles .tile, .checks>div, .feat .fh, .feat .fr, .mx .mh, .mx .mr, .four>div, .cal, .legend, .lead, .team, p, .foot, .shot:not(.win):not(.wipe):not(.qshot)")
     .forEach((el) => { if (el.closest("aside")) return; el.classList.add("mv"); el.style.setProperty("--d", (0.3 + i++ * 0.07).toFixed(2) + "s"); });
   s.querySelectorAll(".flow .st").forEach((el, k) => el.style.setProperty("--d", (0.35 + k * 0.11).toFixed(2) + "s"));
   s.querySelectorAll(".shot.wipe").forEach((el) => el.classList.remove("mv"));
@@ -606,6 +597,9 @@ const QA = [
   ["Why local models and not an API?", ["Financial data is confidential; many firms cannot send it to a third party", "Works offline on one laptop with a 6 GB GPU", "Smaller models, so code around them: recomputation, quote checks, a second family"]],
   ["Is 12 out of 12 on unseen data?", ["No: our generator made those invoices and we tuned on them", "It shows the checks catch the error types we seeded", "Unseen real documents: step five of the pilot"]],
   ["What does the council do?", ["Three reviewers on qwen, llama and mistral vote, then review each other anonymously", "Advisory: a split vote forces a written rationale", "It cannot approve, send or export"]],
+  ["Can a client open the accountant's page?", ["No: two roles, and the server refuses every cockpit page and API to a client code; it does not just hide a menu", "From outside the firm, access is off unless codes are set; reset, tamper tests and real identities work only on the firm's computer", "Said first: one shared client code in the demo; a pilot gives each client their own login"]],
+  ["What if an accountant misuses a client's request?", ["No silent action: a name, and at level 3 a written reason, on every decision; the signature covers one exact version", "A change after signing voids it and blocks the export; a reply goes out once; the hash chain names an edited record", "The client sees the status and the signed reply. Limit: viewing real identities is not logged yet; logins per accountant in the pilot"]],
+  ["How is it built?", ["A FastAPI server on this laptop and two web screens: the cockpit and the client space", "Four local models through Ollama, the rules in code, a SQLite store", "Audit: a hash chain plus a local anchor that catches deleted records"]],
   ["How does it connect to accounting software?", ["After signature: CSV, one line per invoice, or JSON with sources and the signed hash", "Both refused if the workpaper changed", "No direct connector or TEIF yet: mapped during the pilot"]],
 ];
 let order = [], qi = -1, qStart = 0, qTimer = null;

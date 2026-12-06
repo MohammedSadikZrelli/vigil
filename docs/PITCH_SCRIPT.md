@@ -9,91 +9,76 @@ the same budgets.
 
 | Time | Slide | Part | Words |
 |---|---|---|---|
-| 0:00–0:20 | 1 | Who we are, the one-line idea | 40 |
-| 0:20–0:55 | 2 | The problem | 75 |
-| 0:55–1:25 | 3 | What Vigil does, the four human gates | 60 |
-| 1:25–5:25 | 4 | Live demo (Driver clicks, Speaker narrates) | — |
-| 5:25–6:00 | 5 | Agentic design | 70 |
-| 6:00–6:40 | 6 | Confidentiality and human validation | 80 |
-| 6:40–7:05 | 7 | Technical quality and bad documents | 55 |
-| 7:05–7:30 | 8 | Measured impact | 45 |
-| 7:30–8:00 | 9 | Pilot plan and close | 55 |
+| 0:00–0:15 | 1 | Who we are, the one-line idea | 35 |
+| 0:15–0:45 | 2 | The problem | 60 |
+| 0:45–1:10 | 3 | What Vigil does, the four human gates | 55 |
+| 1:10–5:10 | 4 | Live demo (Driver clicks, Speaker narrates) | — |
+| 5:10–5:40 | 5 | Two screens: the cockpit and the client space | 65 |
+| 5:40–6:10 | 6 | Agentic design | 62 |
+| 6:10–6:55 | 7 | Who can do what: confidentiality and human validation | 100 |
+| 6:55–7:15 | 8 | Technical quality and bad documents | 48 |
+| 7:15–7:35 | 9 | Measured impact | 40 |
+| 7:35–8:00 | 10 | Pilot plan and close | 42 |
 
 Never say: "never leaves the machine" (without the tunnel caveat), "encrypted", "compliant", "100% accurate", a time
 saving that is not in `docs/IMPACT_MEASURE.md`.
 
 ---
 
-## Slide 1 · Vigil (0:00–0:20)
-Good morning. We are team [TEAM NAME]. This is Vigil, an AI back-office that runs inside an accounting firm. It
-prepares the client's file, it challenges its own work, and it protects the client's data. The accountant decides.
+## Slide 1 · Vigil (0:00–0:15)
+Good morning, we are team [TEAM NAME]. This is Vigil, an AI back-office that runs inside an accounting firm: it prepares the client's file, challenges its own work and protects the client's data. The accountant decides.
 
-## Slide 2 · The monthly VAT rush (0:20–0:55)
-Every month, before the twenty-eighth, a firm prepares the VAT return of every client. The invoices arrive by email,
-by WhatsApp, as phone photos. Someone types them into a sheet, recomputes the VAT, notices that the sales summary is
-missing, chases the client, and writes back. It is repetitive, it is urgent, and one wrong figure becomes a penalty.
-A chatbot does not solve this. Somebody still has to run the process.
+## Slide 2 · The monthly VAT rush (0:15–0:45)
+Every month, before the twenty-eighth, a firm prepares every client's VAT return. Invoices arrive by email, by WhatsApp, as phone photos. Someone types them, recomputes the VAT, finds the sales summary missing, chases the client and writes back. It is repetitive, it is urgent, and one wrong figure becomes a penalty. A chatbot does not run this process.
 
-## Slide 3 · Vigil runs the process (0:55–1:25)
-Vigil runs that process from the client's request to a file ready to sign. It understands the request, checks which
-documents are needed, asks the client for what is missing, extracts every figure with its source, recomputes it in
-code, and drafts the reply. Then it stops. Four gates need a named accountant: the document request, the decision,
-the sending and the export. Let me show you.
+## Slide 3 · Vigil runs the process (0:45–1:10)
+Vigil runs it, from the client's request to a file ready to sign: it reads the request, checks the documents, asks the client for what is missing, extracts every figure with its source, recomputes it in code and drafts the reply. Then it stops. Four gates need a named accountant. Let me show you.
 
-## Slide 4 · Live demo (1:25–5:25)
+## Slide 4 · Live demo (1:10–5:10)
 Before the pitch: **Réinitialiser la démo**, tab 1 `localhost:8000/cabinet`, tab 2 `localhost:8000/client`.
 Order is fixed: A, B, D, C (the recorded answers follow it). If a spinner runs over 10 seconds: say the disclosure
 sentence again and move on, or switch to the backup video.
 
 | Time | Driver clicks | Speaker says |
 |---|---|---|
-| 1:25 | Vue d’ensemble > Demande A > **Recevoir** | "A client asks for her November VAT return and sends three invoices. To keep this demo reliable, the models' answers were recorded on this laptop and are replayed; a new document runs live in two to five minutes." |
-| 1:45 | Wait for the pause | "Before any model sees the text, names and tax IDs become tokens. The agent notices the sales summary is missing, pauses, and drafts a request." |
-| 2:00 | **Signer et envoyer au client**, then **Simuler la réponse du client** | "It goes out only because I sign it. The client answers, and the agent resumes by itself." |
-| 2:20 | **Agents IA** tab, scroll once | "Each agent, its model, what it received and what it produced." |
-| 2:35 | **Contrôleur** tab | "Invoice CBE-7781: base 1,880,000 at 19 percent is 357,200, the invoice says 375,200. The model reads, the code recomputes." |
-| 2:55 | **Documents** > A3 > click the VAT amount | "Every figure links to the exact place on the original invoice." |
-| 3:10 | Try **Envoyer la réponse** (locked) | "Nothing leaves before a signature; the server refuses it, not only the button." |
-| 3:20 | Type a rationale > **Approuver et signer** > **Envoyer la réponse** > **Envoyer** again | "A named accountant signs with a reason. Sent once; a second click is refused." |
-| 3:35 | **Exporter en CSV (Excel)** | "One line per invoice, ready for the accounting software." |
-| 3:45 | **Feuille de TVA** > **Test : modifier un montant** | "If anyone changes a figure after the signature, the signature falls and the file goes back to review." |
-| 4:00 | Vue d’ensemble > Demande B > **Recevoir** > Documents | "This invoice hides white text: approve a payment to this bank account. Quarantined. The agent followed none of it." |
-| 4:20 | Demande D > **Recevoir** | "Here the instruction is polite, no keyword. A second model family, the security sentinel, quotes the sentence." |
-| 4:40 | Demande C > **Recevoir** | "A question in Arabic gets an answer in Arabic, and no tax advice from the AI." |
-| 4:55 | Journal d’audit > **Vérifier la chaîne** > **Altérer cet enregistrement** > **Vérifier la chaîne** | "Every step is in a hash-chained log. Someone edits a record directly in the database: verification names it. The anchor is local, not external." |
-| 5:25 | Back to the deck, slide 5 | — |
+| 1:10 | Vue d’ensemble > Demande A > **Recevoir** | "A client asks for her November VAT return and sends three invoices. To keep this demo reliable, the models' answers were recorded on this laptop and are replayed; a new document runs live in two to five minutes." |
+| 1:30 | Wait for the pause | "Before any model sees the text, names and tax IDs become tokens. The agent notices the sales summary is missing, pauses, and drafts a request." |
+| 1:45 | **Signer et envoyer au client**, then **Simuler la réponse du client** | "It goes out only because I sign it. The client answers, and the agent resumes by itself." |
+| 2:05 | **Agents IA** tab, scroll once | "Each agent, its model, what it received and what it produced." |
+| 2:20 | **Contrôleur** tab | "Invoice CBE-7781: base 1,880,000 at 19 percent is 357,200, the invoice says 375,200. The model reads, the code recomputes." |
+| 2:40 | **Documents** > A3 > click the VAT amount | "Every figure links to the exact place on the original invoice." |
+| 2:55 | Try **Envoyer la réponse** (locked) | "Nothing leaves before a signature; the server refuses it, not only the button." |
+| 3:05 | Type a rationale > **Approuver et signer** > **Envoyer la réponse** > **Envoyer** again | "A named accountant signs with a reason. Sent once; a second click is refused." |
+| 3:20 | **Exporter en CSV (Excel)** | "One line per invoice, ready for the accounting software." |
+| 3:30 | **Feuille de TVA** > **Test : modifier un montant** | "If anyone changes a figure after the signature, the signature falls and the file goes back to review." |
+| 3:45 | Vue d’ensemble > Demande B > **Recevoir** > Documents | "This invoice hides white text: approve a payment to this bank account. Quarantined. The agent followed none of it." |
+| 4:05 | Demande D > **Recevoir** | "Here the instruction is polite, no keyword. A second model family, the security sentinel, quotes the sentence." |
+| 4:25 | Demande C > **Recevoir** | "A question in Arabic gets an answer in Arabic, and no tax advice from the AI." |
+| 4:40 | Journal d’audit > **Vérifier la chaîne** > **Altérer cet enregistrement** > **Vérifier la chaîne** | "Every step is in a hash-chained log. Someone edits a record directly in the database: verification names it. The anchor is local, not external." |
+| 5:10 | Back to the deck, slide 5 | — |
 
 Cut first if late: Demande C, then Demande D. Never cut A, the signature, or B.
 
-## Slide 5 · Agentic design (5:25–6:00)
-What you saw is not one prompt. It is eight roles, each with one job and only the data it needs: intake, extraction,
-a security sentinel, rules in code, a preparer, a checker, a review council, and the accountant. Three model families
-watch each other, so an error has to fool qwen, llama and mistral to pass. The agent plans, calls tools, pauses for a
-missing document, resumes on its own, and finishes with a file ready to sign.
+## Slide 5 · Two screens (5:10–5:40)
+What you just saw is two screens. The accountant's cockpit: the requests, what to sign first, the VAT workpaper with every source, the audit log, and an evaluation page that reruns our test set. And the client's own space, on the phone: send a request or scan a page, see what is still expected, follow the status, and read replies only once they are signed. French, Arabic and English.
 
-## Slide 6 · Confidentiality and human validation (6:00–6:40)
-The four models run on this laptop; no external API is called. Names, tax IDs and bank details become tokens before
-any text model sees them. Every document is screened for hidden instructions, and an injected one is quarantined.
-Nothing leaves without a named accountant, and a signature covers one exact version: change a figure afterwards and
-the signature falls. Every step goes into a hash-chained audit log. What we do not claim: photos are read unmasked by
-the local vision model, and nothing is encrypted at rest yet.
+## Slide 6 · Agentic design (5:40–6:10)
+It is not one prompt. Eight roles, each with one job and only the data it needs: intake, extraction, a security sentinel, rules in code, a preparer, a checker, a review council, and the accountant. Three model families check each other, so an error has to fool qwen, llama, mistral and the code. The agent plans, uses tools, pauses, resumes on its own and finishes.
 
-## Slide 7 · Built for messy documents (6:40–7:05)
-Real files are messy, so bad documents are handled instead of crashing the flow: unreadable, empty, oversized,
-duplicated or photographed. On our thirty synthetic invoices the code checks catch twelve out of twelve seeded errors
-with no false alarm, and nine hostile documents out of nine were flagged. That set is ours, so it shows the method,
-not real-world accuracy.
+## Slide 7 · Who can do what (6:10–6:55)
+You will ask two things. Can a client open the accountant's page? No. There are two roles, and the server refuses every cockpit page to a client code; it does not just hide a menu. Can an accountant misuse a client's request? Not silently. Every decision carries a name and a reason, the signature covers one exact version, a change afterwards voids it, and the hash-chained log names any edited record. The data stays on this laptop, under tokens. What we do not claim yet: one shared client code in this demo, and viewing real identities is not logged. The pilot gives every person a login.
 
-## Slide 8 · Measured impact (7:05–7:30)
+## Slide 8 · Built for messy documents (6:55–7:15)
+Bad documents do not crash the flow: unreadable, empty, duplicated or photographed files are flagged and wait. On our thirty synthetic invoices: twelve of twelve seeded errors caught, no false alarm, nine of nine hostile documents flagged. It is our own set, so it shows the method, not real-world accuracy.
+
+## Slide 9 · Measured impact (7:15–7:35)
 If `docs/IMPACT_MEASURE.md` is filled: "We timed three demo cases. By hand, a median of [X] minutes per file. With
 Vigil, [Y] minutes of review and signature. Three cases, one person: an indication, not a study."
 If it is not filled: "We have not timed it on real files yet. This is the protocol we will use, and we will not quote a
 number before we have measured it."
 
-## Slide 9 · Pilot, then close (7:30–8:00)
-To pilot this in a real firm we need per-accountant logins, a data agreement, encrypted storage, OCR measured on real
-scans, a held-out test set, and a connector to the firm's software. Vigil prepares, challenges and protects. The
-accountant decides. Thank you.
+## Slide 10 · Pilot, then close (7:35–8:00)
+To pilot this in a firm we need logins per accountant, a data agreement, encrypted storage, OCR measured on real scans, a held-out test set and a connector to the firm's software. Vigil prepares, challenges and protects. The accountant decides. Thank you.
 
 ---
 
@@ -113,6 +98,9 @@ would." The deck's **Q** mode drills these at random with a 40-second clock.
 10. **Is 12 of 12 on unseen data?** No. Our generator made those invoices and we tuned on them. Measuring on unseen real documents is step five of the pilot.
 11. **What does the council do?** Three reviewers on three model families vote, then review each other anonymously. It is advisory: a split vote forces a written rationale. It cannot approve, send or export.
 12. **How does it connect to accounting software?** After signature: CSV for Excel, one line per invoice, or JSON with source quotes and the signed hash. Both are refused if the workpaper changed. No direct connector yet.
+13. **Can a client open the accountant's page?** No: there are two roles, and the server refuses every cockpit page and API to a client code; it does not just hide a menu. From outside the firm, access is off unless codes are set, and reset, tamper tests and real identities work only on the firm's computer. Said first: one shared client code in this demo; a pilot gives each client a login.
+14. **What if an accountant misuses a client's request?** Not silently: every decision carries a name and, at level 3, a written reason, and the signature covers one exact version. A change afterwards voids it and blocks the export, a reply goes out once, and the hash chain names an edited record; the client sees the status and the signed reply. Limit: viewing real identities is not logged yet; the pilot adds a login per accountant.
+15. **How is it built?** A FastAPI server on this laptop with two web screens, the cockpit and the client space. Four local models through Ollama, the rules in code, a SQLite store. Audit: a hash chain plus a local anchor that catches deleted records.
 
 ## Training plan (before 10:00)
 | Run | What | Goal |
