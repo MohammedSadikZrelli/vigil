@@ -376,15 +376,15 @@ body.hp #help{display:flex}
     <div class="tile"><b class="num">9/9</b><span>hostile documents set aside<em class="sub">hidden text, Arabic, inside an image</em></span></div>
   </div>
   <div class="timing">
-    <span class="lab">Time per file, demo cases A, B, C</span>
-    <span>By hand <b class="tm" data-impact="1">[TO MEASURE]</b></span>
-    <span>With Vigil, to signature <b class="tm" data-impact="2">[TO MEASURE]</b></span>
-    <span>Agent run <b class="tm" data-impact="3">[TO MEASURE]</b></span>
+    <span class="lab">Agent run to ready-to-sign, median of 3 live runs</span>
+    <span>VAT file A <b>7:35</b></span>
+    <span>Late invoices B <b>5:00</b></span>
+    <span>Arabic question C <b>2:18</b></span>
+    <span>Human review time <b class="tm">not measured yet</b></span>
   </div>
   <p class="muted" style="font-size:24px;margin-top:28px">Synthetic, in-sample test set: it shows the method, not accuracy on real files. Every extracted value is linked to its source quote</p>
   <aside class="notes">We measured what we could measure honestly. On 30 test invoices, run twice from an empty cache: the code checks caught all 12 seeded errors, where the models alone caught 2. No clean invoice was wrongly flagged, all 90 fields were read correctly, and all 9 hostile documents were set aside. Said first: the test set is synthetic and in-sample, so it shows the method, not accuracy on real files.
-If the time row is filled: "And on three demo cases: by hand, X minutes per file; with Vigil, Y minutes of review and signature. Three cases, one person: an indication, not a study."
-If it is not filled: "Time saved we have not measured yet, so we do not quote a number."</aside>
+On time: we timed the agent itself, 3 live runs per demo case on this laptop, every model call live. A full VAT file with a missing document is ready to sign in about 7 and a half minutes, the late invoices in 5, the Arabic question in about 2. The accountant's review time we have not measured yet, so we do not quote a time saved.</aside>
 </section>
 
 <!-- 9 -->
