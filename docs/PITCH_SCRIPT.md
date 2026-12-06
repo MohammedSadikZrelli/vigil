@@ -26,7 +26,7 @@ saving that is not in `docs/IMPACT_MEASURE.md`.
 ---
 
 ## Slide 1 · Vigil (0:00–0:15)
-Good morning, we are team Ledgerline. This is Vigil, an AI back-office that runs inside an accounting firm: it prepares the client's file, challenges its own work and protects the client's data. The accountant decides.
+Good morning, we are The Endless City. This is Vigil, an AI back-office that runs inside an accounting firm: it prepares the client's file, challenges its own work and protects the client's data. The accountant decides.
 
 ## Slide 2 · The monthly VAT rush (0:15–0:45)
 Every month, before the twenty-eighth, a firm prepares every client's VAT return. Invoices arrive by email, by WhatsApp, as phone photos. Someone types them, recomputes the VAT, finds the sales summary missing, chases the client and writes back. It is repetitive, it is urgent, and one wrong figure becomes a penalty. A chatbot does not run this process.

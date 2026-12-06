@@ -2,7 +2,7 @@
 
 **An AI back-office that prepares the client's VAT file, up to the signature. The accountant decides.**
 
-Team **Ledgerline** · Insight 2.0, AI Agent Hackathon on Accounting · ESPRIM Monastir, 5–6 December 2026.
+Team **The Endless City** · Insight 2.0, AI Agent Hackathon on Accounting · ESPRIM Monastir, 5–6 December 2026.
 All data in this repository is fictitious.
 
 ![The accountant's cockpit: a client request, its documents, the agents' work and the decision panel](docs/img/case.png)

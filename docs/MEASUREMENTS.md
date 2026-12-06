@@ -84,7 +84,7 @@ Duration: 599.5 s. Output (`eval_stdout.txt`), verbatim:
 |---|---|
 | `git shortlog -sne` | 8 commits, all from one e-mail address (author shown as "unknown" ×7 and "Vigil team" ×1) |
 | `git log` | History starts 6 Dec 2026 06:43 with a single import of the whole project; there is no earlier history |
-| README / team file | Team name only: "Ledgerline". No member list. |
+| README / team file | Team name only: "The Endless City". No member list. |
 
 **Who built what: UNKNOWN.** The git history has no per-person authorship to attribute work from. Fill in the members and roles yourselves.
 
