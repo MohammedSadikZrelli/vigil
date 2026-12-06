@@ -90,6 +90,22 @@ def maybe_reveal(obj, reveal):
     return masking.unmask_obj(obj) if reveal else obj
 
 
+_REVEAL_SEEN = {}          # (who, screen) -> last time it was written to the audit log
+REVEAL_LOG_EVERY = 600     # seconds: one entry per screen per accountant while real names stay visible
+
+
+def log_reveal(request: Request, reveal, screen, case_id=None):
+    """Showing real names and tax IDs is written to the audit log, by the server, so the page cannot skip it."""
+    if not reveal:
+        return
+    who = access.staff_name(request, "") or "comptable (sans connexion)"
+    key, now = (who, screen), time.time()
+    if now - _REVEAL_SEEN.get(key, 0) < REVEAL_LOG_EVERY:
+        return
+    _REVEAL_SEEN[key] = now
+    audit.log(case_id, who, "identities_revealed", {"screen": screen, "by": who, "local": access.is_local(request)})
+
+
 def case_summary(c):
     intake = db.jload(c["intake_json"], {})
     docs = db.get_docs(c["id"])
@@ -352,7 +368,8 @@ async def create_case(request: Request, client_id: str = Form(...), text: str = 
 
 
 @app.get("/api/cases")
-def list_cases(reveal: int = 0):
+def list_cases(request: Request, reveal: int = 0):
+    log_reveal(request, reveal, "cases")
     out = [case_summary(c) for c in db.list_cases()]
     if not reveal:
         for o in out:
@@ -361,8 +378,9 @@ def list_cases(reveal: int = 0):
 
 
 @app.get("/api/cases/{cid}")
-def get_case(cid: str, reveal: int = 0):
+def get_case(request: Request, cid: str, reveal: int = 0):
     need_case(cid)
+    log_reveal(request, reveal, "case:" + cid, cid)
     wf.enforce_signature(cid)      # workpaper changed after signature -> back to review, before anything is shown
     c = db.get_case(cid)
     docs = []
@@ -417,7 +435,8 @@ def workpaper_integrity(c):
 
 
 @app.get("/api/database")
-def database(table: Optional[str] = None, reveal: int = 0):
+def database(request: Request, table: Optional[str] = None, reveal: int = 0):
+    log_reveal(request, reveal, "database")
     out = insights.database(table, bool(reveal))
     out["path"] = "store/vigil.db"
     for row in (out.get("selected") or {}).get("rows") or []:
@@ -661,7 +680,8 @@ async def portal_add_docs(client_id: str, cid: str, files: List[UploadFile] = Fi
 
 # ------------------------------------------------------------------ audit / dashboard / eval
 @app.get("/api/audit")
-def audit_list(reveal: int = 0):
+def audit_list(request: Request, reveal: int = 0):
+    log_reveal(request, reveal, "audit")
     evs = [{**e, "details": json.loads(e["details"])} for e in audit.events()]
     return maybe_reveal(list(reversed(evs)), reveal)
 
@@ -713,12 +733,14 @@ def dashboard():
 
 
 @app.get("/api/client-files")
-def client_files(reveal: int = 0):
+def client_files(request: Request, reveal: int = 0):
+    log_reveal(request, reveal, "clients")
     return insights.clients(clientsmod.all_clients(), bool(reveal))
 
 
 @app.get("/api/approvals")
-def approvals(reveal: int = 0):
+def approvals(request: Request, reveal: int = 0):
+    log_reveal(request, reveal, "approvals")
     return maybe_reveal(insights.approvals(), reveal)
 
 

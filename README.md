@@ -196,7 +196,8 @@ caught by the sentinel model alone, which does not run when the GPU is saturated
 ## Limitations
 - Synthetic, in-sample evaluation; no held-out or real-world test set.
 - One accountant account today (`VIGIL_STAFF_USER`); a firm needs one account per accountant. Without a password in
-  `.env` the login is off and the reviewer name is typed. Showing real identities is not logged yet.
+  `.env` the login is off and the reviewer name is typed. Showing real identities is written to the audit log
+  (who, which screen; once per screen every 10 minutes), not each individual view.
 - No encryption at rest; photo transcriptions with real identifiers stay unmasked in the local cache.
 - Local audit anchor only; no external timestamping.
 - The demo replays recorded model answers for reliability (the case page says so); a live run of a new request takes

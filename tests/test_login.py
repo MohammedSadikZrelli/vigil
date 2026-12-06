@@ -1,5 +1,6 @@
 """Login per space: the accountant's cockpit and each client's own space. Uses a temporary store, no model call.
 The login is switched on for these tests only, by patching vigil.access (the other tests run with login off)."""
+import json
 import os
 import sys
 import tempfile
@@ -79,6 +80,17 @@ class Login(unittest.TestCase):
         # each page asks "who am I" and gets its own space's answer
         self.assertEqual(b.get("/api/me", headers={"referer": "http://x/client"}).json()["client_id"], "CL01")
         self.assertEqual(b.get("/api/me", headers={"referer": "http://x/cabinet"}).json()["name"], access.STAFF_NAME)
+
+    def test_showing_real_identities_is_logged_once_per_screen(self):
+        server._REVEAL_SEEN.clear()
+        b = self.browser()
+        b.post("/api/login", data={"space": "staff", "user": access.STAFF_USER, "password": PW})
+        before = len([e for e in server.audit.events() if e["action"] == "identities_revealed"])
+        b.get("/api/cases?reveal=1"); b.get("/api/cases?reveal=1"); b.get("/api/approvals?reveal=1"); b.get("/api/cases")
+        new = [e for e in server.audit.events() if e["action"] == "identities_revealed"][before:]
+        det = [e["details"] if isinstance(e["details"], dict) else json.loads(e["details"]) for e in new]
+        self.assertEqual(sorted(d["screen"] for d in det), ["approvals", "cases"])
+        self.assertTrue(all(e["actor"] == access.STAFF_NAME for e in new))
 
     def test_through_the_tunnel_the_login_still_applies(self):
         saved = access.REMOTE_ALLOWED

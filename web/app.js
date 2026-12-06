@@ -91,6 +91,7 @@ const ACT = {
   routed_to_accountant: "transmis au comptable", reply_edited_by_accountant: "réponse modifiée par le comptable",
   case_approved: "dossier signé", case_rejected: "dossier rejeté", client_question_received: "question du client reçue", accountant_message_sent: "message du comptable envoyé", case_reopened_by_client: "dossier rouvert par le client (pièces corrigées)", client_reply_sent: "réponse envoyée au client",
   package_exported: "dossier exporté", asked_vigil: "question posée à Vigil", engine_started: "moteur démarré",
+  identities_revealed: "identifiants réels affichés", signed_in: "connexion", signed_out: "déconnexion", login_refused: "connexion refusée",
 };
 const act = (a) => ACT[a] || a.replaceAll("_", " ");
 const SIGN_ACTIONS = ["case_approved", "case_rejected", "document_request_sent"];
