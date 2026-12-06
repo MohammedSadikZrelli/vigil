@@ -43,7 +43,7 @@ Time saved per file has not been measured yet, so we do not quote a number.
 
 ![Login pages: the firm's cockpit and the client space](docs/img/login.png)
 
-License: [MIT](LICENSE) · slides: [`docs/slides.pdf`](docs/slides.pdf) · pitch script: [`docs/PITCH_SCRIPT.md`](docs/PITCH_SCRIPT.md) ·
+License: [MIT](LICENSE) · ملخص بالعربية: [`docs/RESUME_AR.md`](docs/RESUME_AR.md) · slides: [`docs/slides.pdf`](docs/slides.pdf) · pitch script: [`docs/PITCH_SCRIPT.md`](docs/PITCH_SCRIPT.md) ·
 jury questions: [`docs/JURY_QA.md`](docs/JURY_QA.md) · export format: [`docs/EXPORT_CONTRACT.md`](docs/EXPORT_CONTRACT.md)
 
 ## What it does
