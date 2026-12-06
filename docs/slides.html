@@ -96,6 +96,11 @@ h1 em{font-style:normal;color:var(--acc)}
 .tile b{display:block;font-family:var(--mono);font-size:64px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
 .tile b.tm{font-size:40px;color:var(--amb)}
 .tile span{display:block;font-size:26px;color:var(--ink2);margin-top:12px}
+.tile span em.sub{display:block;font-style:normal;font-size:20px;color:var(--ink3,#8a8a8a);margin-top:6px}
+.timing{display:flex;gap:40px;align-items:baseline;flex-wrap:wrap;font-size:24px;color:var(--ink2);border-top:1px solid var(--line);padding-top:20px}
+.timing .lab{color:var(--ink);font-weight:500}
+.timing b{font-family:var(--mono);font-weight:500;margin-left:8px;color:var(--ink)}
+.timing b.tm{color:var(--amb)}
 /* 9 close */
 .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 40px;margin:16px 0 160px}
 .checks div{display:flex;gap:16px;align-items:baseline;font-size:30px;padding:20px 0;border-top:1px solid var(--rule)}
@@ -218,9 +223,9 @@ body.hp #help{display:flex}
   <div class="kicker">Insight 2.0 · AI agents for accounting</div>
   <div class="wm">Vigil</div>
   <h1>An AI back-office that prepares the client's VAT file. <em>The accountant decides.</em></h1>
-  <div class="team">Team [TEAM NAME]</div>
+  <div class="team">Team Ledgerline</div>
   <div class="win shot mv" style="--d:.45s"><img class="s1img" src="img/case.png" alt="Vigil cockpit, request A ready for review"></div>
-  <aside class="notes">Good morning, we are team [TEAM NAME]. This is Vigil, an AI back-office that runs inside an accounting firm: it prepares the client's file, challenges its own work and protects the client's data. The accountant decides.</aside>
+  <aside class="notes">Good morning, we are team Ledgerline. This is Vigil, an AI back-office that runs inside an accounting firm: it prepares the client's file, challenges its own work and protects the client's data. The accountant decides.</aside>
 </section>
 
 <!-- 2 -->
@@ -369,21 +374,24 @@ body.hp #help{display:flex}
 
 <!-- 8 -->
 <section class="slide" data-sec="25" data-title="Measured impact">
-  <div class="kicker">Impact</div>
+  <div class="kicker">Impact · measured on 30 test invoices, twice</div>
   <h1>Measured, not estimated</h1>
-  <div class="tiles">
-    <div class="tile"><b class="tm" data-impact="1">[TO MEASURE]</b><span>Preparing a file by hand, median</span></div>
-    <div class="tile"><b class="tm" data-impact="2">[TO MEASURE]</b><span>Review and signature with Vigil, median</span></div>
-    <div class="tile"><b class="tm" data-impact="3">[TO MEASURE]</b><span>Agent run time, live</span></div>
+  <div class="tiles" style="grid-template-columns:repeat(4,1fr);margin-bottom:32px">
+    <div class="tile"><b class="num">12/12</b><span>seeded errors caught by the code checks<em class="sub">2/12 by the models alone</em></span></div>
+    <div class="tile"><b class="num">0/18</b><span>clean invoices wrongly flagged</span></div>
+    <div class="tile"><b class="num">90/90</b><span>fields read correctly on clean invoices</span></div>
+    <div class="tile"><b class="num">9/9</b><span>hostile documents set aside<em class="sub">hidden text, Arabic, inside an image</em></span></div>
   </div>
-  <div class="rows" style="max-width:1500px">
-    <div class="r"><span class="n">01</span><span><b>Same three demo cases, A, B and C</b><span class="d">timed by a teammate who had not seen the expected answers</span></span></div>
-    <div class="r"><span class="n">02</span><span><b>By hand: from opening the request to a finished draft reply</b><span class="d">typing, recomputing, listing what is missing, writing back</span></span></div>
-    <div class="r"><span class="n">03</span><span><b>With Vigil: from opening the case to the signature</b><span class="d">the agent's own run time is reported apart, live or replayed</span></span></div>
+  <div class="timing">
+    <span class="lab">Time per file, demo cases A, B, C</span>
+    <span>By hand <b class="tm" data-impact="1">[TO MEASURE]</b></span>
+    <span>With Vigil, to signature <b class="tm" data-impact="2">[TO MEASURE]</b></span>
+    <span>Agent run <b class="tm" data-impact="3">[TO MEASURE]</b></span>
   </div>
-  <p class="muted" style="font-size:24px;margin-top:24px">Median, never the best case. Three cases, one person: an indication, not a study</p>
-  <aside class="notes">If the table is filled: "We timed three demo cases. By hand, a median of X minutes per file. With Vigil, Y minutes of review and signature. Three cases, one person: an indication, not a study."
-If it is not filled: "We have not timed it on real files yet. This is the protocol we will use, and we will not quote a number before we have measured it."</aside>
+  <p class="muted" style="font-size:24px;margin-top:28px">Synthetic, in-sample test set: it shows the method, not accuracy on real files. Every extracted value is linked to its source quote</p>
+  <aside class="notes">We measured what we could measure honestly. On 30 test invoices, run twice from an empty cache: the code checks caught all 12 seeded errors, where the models alone caught 2. No clean invoice was wrongly flagged, all 90 fields were read correctly, and all 9 hostile documents were set aside. Said first: the test set is synthetic and in-sample, so it shows the method, not accuracy on real files.
+If the time row is filled: "And on three demo cases: by hand, X minutes per file; with Vigil, Y minutes of review and signature. Three cases, one person: an indication, not a study."
+If it is not filled: "Time saved we have not measured yet, so we do not quote a number."</aside>
 </section>
 
 <!-- 9 -->

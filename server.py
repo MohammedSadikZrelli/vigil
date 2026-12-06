@@ -769,9 +769,9 @@ def _startup_checks(port):
     """Clear, specific messages instead of stack traces. Returns the host to bind, or exits."""
     import subprocess
     import sys
-    if access.PUBLIC and not access.ENABLED:
-        sys.exit("Refus de démarrer : VIGIL_PUBLIC=1 demande des codes d’accès. Définissez VIGIL_ACCESS_CODE et "
-                 "VIGIL_PORTAL_CODE dans .env, ou retirez VIGIL_PUBLIC pour rester sur cet ordinateur.")
+    if access.PUBLIC and not access.REMOTE_ALLOWED:
+        sys.exit("Refus de démarrer : VIGIL_PUBLIC=1 demande une connexion. Définissez VIGIL_STAFF_PASSWORD (ou les "
+                 "codes VIGIL_ACCESS_CODE et VIGIL_PORTAL_CODE) dans .env, ou retirez VIGIL_PUBLIC.")
     host = "0.0.0.0" if access.REMOTE_ALLOWED else "127.0.0.1"
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     try:
@@ -814,6 +814,9 @@ if __name__ == "__main__":
     fp = selfcheck.model_fingerprints()
     if fp:
         audit.log(None, "system", "engine_started", {"models": fp, "agent_version": "vigil-0.3"})
-    print("Access codes: " +("ON (VIGIL_ACCESS_CODE / VIGIL_PORTAL_CODE in .env)" if access.ENABLED
-                              else "OFF (set VIGIL_ACCESS_CODE in .env before opening a public link)"))
+    if access.LOGIN:
+        print(f"Login: ON  · cabinet: {access.STAFF_USER} + VIGIL_STAFF_PASSWORD · clients: id + code (Paramètres > Connexion)")
+    else:
+        print("Access codes: " + ("ON (VIGIL_ACCESS_CODE / VIGIL_PORTAL_CODE in .env)" if access.ENABLED
+                                  else "OFF (set VIGIL_STAFF_PASSWORD in .env before opening a public link)"))
     uvicorn.run(app, host=HOST, port=PORT, log_level="warning")

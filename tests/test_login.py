@@ -80,6 +80,20 @@ class Login(unittest.TestCase):
         self.assertEqual(b.get("/api/me", headers={"referer": "http://x/client"}).json()["client_id"], "CL01")
         self.assertEqual(b.get("/api/me", headers={"referer": "http://x/cabinet"}).json()["name"], access.STAFF_NAME)
 
+    def test_through_the_tunnel_the_login_still_applies(self):
+        saved = access.REMOTE_ALLOWED
+        access.REMOTE_ALLOWED = True
+        try:
+            b, cf = self.browser(), {"cf-ray": "x"}                       # a proxy header: the caller is remote
+            self.assertIn("space=client", b.get("/client", headers=cf).headers["location"])
+            r = b.post("/api/login", headers=cf, data={"space": "client", "user": "CL01", "password": access.client_code("CL01")})
+            self.assertEqual(r.status_code, 303)
+            self.assertEqual(b.get("/api/portal/CL01", headers=cf).status_code, 200)
+            self.assertEqual(b.get("/api/portal/CL02", headers=cf).status_code, 403)
+            self.assertEqual(b.post("/api/reset", headers=cf).status_code, 403)   # destructive: firm's computer only
+        finally:
+            access.REMOTE_ALLOWED = saved
+
 
 if __name__ == "__main__":
     unittest.main()

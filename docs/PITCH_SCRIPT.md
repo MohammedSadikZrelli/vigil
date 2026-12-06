@@ -25,7 +25,7 @@ saving that is not in `docs/IMPACT_MEASURE.md`.
 ---
 
 ## Slide 1 · Vigil (0:00–0:15)
-Good morning, we are team [TEAM NAME]. This is Vigil, an AI back-office that runs inside an accounting firm: it prepares the client's file, challenges its own work and protects the client's data. The accountant decides.
+Good morning, we are team Ledgerline. This is Vigil, an AI back-office that runs inside an accounting firm: it prepares the client's file, challenges its own work and protects the client's data. The accountant decides.
 
 ## Slide 2 · The monthly VAT rush (0:15–0:45)
 Every month, before the twenty-eighth, a firm prepares every client's VAT return. Invoices arrive by email, by WhatsApp, as phone photos. Someone types them, recomputes the VAT, finds the sales summary missing, chases the client and writes back. It is repetitive, it is urgent, and one wrong figure becomes a penalty. A chatbot does not run this process.
@@ -68,10 +68,13 @@ It is not one prompt. Eight roles, each with one job and only the data it needs:
 Bad documents do not crash the flow: unreadable, empty, duplicated or photographed files are flagged and wait. On our thirty synthetic invoices: twelve of twelve seeded errors caught, no false alarm, nine of nine hostile documents flagged. It is our own set, so it shows the method, not real-world accuracy.
 
 ## Slide 8 · Measured impact (7:00–7:25)
-If `docs/IMPACT_MEASURE.md` is filled: "We timed three demo cases. By hand, a median of [X] minutes per file. With
-Vigil, [Y] minutes of review and signature. Three cases, one person: an indication, not a study."
-If it is not filled: "We have not timed it on real files yet. This is the protocol we will use, and we will not quote a
-number before we have measured it."
+"We measured what we could measure honestly. On 30 test invoices, run twice from an empty cache: the code checks
+caught all 12 seeded errors, where the models alone caught 2. No clean invoice was wrongly flagged, all 90 fields were
+read correctly, and all 9 hostile documents were set aside. The test set is synthetic and in-sample: it shows the
+method, not accuracy on real files."
+If the time row is filled (`scripts\fill_impact.py`): "On three demo cases: by hand, [X] minutes per file; with Vigil,
+[Y] minutes to the signature. Three cases, one person: an indication, not a study."
+If it is not filled: "Time saved we have not measured yet, so we do not quote a number."
 
 ## Slide 9 · Pilot, then close (7:25–8:00)
 To pilot this in a firm we need an account for every accountant from the firm's directory, a data agreement, encrypted storage, OCR measured on real scans, a held-out test set and a connector to the firm's software. Vigil prepares, challenges and protects. The accountant decides. Thank you.

@@ -84,7 +84,7 @@ def _portal_path(request: Request):
 
 # ------------------------------------------------------------------ network exposure
 PUBLIC = os.environ.get("VIGIL_PUBLIC", "").strip() == "1"
-REMOTE_ALLOWED = PUBLIC and ENABLED          # LAN or tunnel access needs BOTH the flag and access codes
+REMOTE_ALLOWED = PUBLIC and (ENABLED or bool(STAFF_PASSWORD))   # LAN or tunnel: the flag AND a login or access codes
 _LOOPBACK = {"127.0.0.1", "::1", "localhost"}
 _PROXY_HEADERS = ("cf-connecting-ip", "cf-ray", "x-forwarded-for", "x-forwarded-host", "forwarded")
 

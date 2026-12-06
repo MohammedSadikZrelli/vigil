@@ -1,6 +1,50 @@
-﻿# Vigil — an AI back-office agent for accounting firms
+# Vigil
 
-Insight 2.0 · AI Agent Hackathon on Accounting · ESPRIM Monastir, 5–6 December 2026. All data is fictitious.
+**An AI back-office that prepares the client's VAT file, up to the signature. The accountant decides.**
+
+Team **Ledgerline** · Insight 2.0, AI Agent Hackathon on Accounting · ESPRIM Monastir, 5–6 December 2026.
+All data in this repository is fictitious.
+
+![The accountant's cockpit: a client request, its documents, the agents' work and the decision panel](docs/img/case.png)
+
+Every month, before the VAT deadline, an accounting firm collects each client's invoices by email, WhatsApp and photo,
+types them, recomputes the VAT, chases the missing documents and writes back. Vigil does that preparation with a team of
+local AI agents, then **stops and hands the file to a named accountant**. Nothing is sent, signed or exported without them.
+
+| | |
+|---|---|
+| **Runs on the firm's laptop** | Four open models through Ollama, no external API by default |
+| **Masks before any text model** | Names, tax IDs, bank details and phones become tokens (`[ORG_1]`, `[RIB_1]`) |
+| **Checks every figure in code** | The model reads, the code recomputes VAT and totals; every value points to its source |
+| **Treats documents as untrusted** | Hidden text and instructions aimed at the AI put the document in quarantine |
+| **Asks before it acts** | Four human gates: document request, decision, reply, export |
+| **Keeps a tamper-evident log** | SHA-256 hash chain; an edited record is named |
+| **One login per space** | The accountant's cockpit and each client's own space, side by side |
+| **French, Arabic, English** | Requests, documents and replies |
+
+### Measured on 30 test invoices, run twice from an empty cache
+
+| Seeded errors caught by the code checks | Clean invoices wrongly flagged | Fields read correctly | Hostile documents set aside |
+|:---:|:---:|:---:|:---:|
+| **12/12** (2/12 by the models alone) | **0/18** | **90/90** | **9/9** |
+
+Synthetic, in-sample test set: it shows the method, not accuracy on real files. Details in [Evaluation](#evaluation).
+Time saved per file has not been measured yet, so we do not quote a number.
+
+### See it
+
+| Every figure points to its source | A document that gives orders is set aside |
+|---|---|
+| ![The VAT amount boxed on the original invoice, recomputed in code](docs/img/proof.png) | ![A document with hidden instructions in quarantine](docs/img/quarantine.png) |
+| **The agent pauses when a document is missing** | **The client's own space, on the phone** |
+| ![A missing sales summary detected, with a draft request to the client](docs/img/missing.png) | ![The client space on a phone](docs/img/portal.png) |
+
+![The agent team: who does what, on which model; only the accountant signs](docs/img/agents.png)
+
+![Login pages: the firm's cockpit and the client space](docs/img/login.png)
+
+Slides: [`docs/slides.pdf`](docs/slides.pdf) · pitch script: [`docs/PITCH_SCRIPT.md`](docs/PITCH_SCRIPT.md) ·
+jury questions: [`docs/JURY_QA.md`](docs/JURY_QA.md) · export format: [`docs/EXPORT_CONTRACT.md`](docs/EXPORT_CONTRACT.md)
 
 ## What it does
 Vigil takes a client request (portal form, simulated inbox or a phone photo, in French or Arabic), works out what the
@@ -36,8 +80,8 @@ ollama pull qwen2.5vl:3b                     # reads photos and scanned PDFs (op
   `.venv\Scripts\python scripts\warmup.py` runs demo requests A, B, D, C once, then resets the data. The demo then
   replays the recorded model answers for those requests. Time for a cold warm-up on our laptop: [TO MEASURE].
 - **Remote access is off by default**: the server listens on 127.0.0.1 only. To open the client portal on a phone
-  (LAN or tunnel), set `VIGIL_ACCESS_CODE` and `VIGIL_PORTAL_CODE` in `.env` and start with `VIGIL_PUBLIC=1`;
-  without the codes the server refuses to start in that mode, and any request arriving through a tunnel is refused.
+  (LAN or tunnel), turn the login on (`VIGIL_STAFF_PASSWORD` in `.env`) and start with `VIGIL_PUBLIC=1`; without a
+  login the server refuses to start in that mode, and otherwise any request arriving through a tunnel is refused.
 - **Tests**: `pip install -r requirements-dev.txt`, then `.venv\Scripts\python -m pytest tests -q`.
   Pre-submission check: `.venv\Scripts\python scripts\preflight.py`.
 
@@ -63,6 +107,27 @@ happen next. Tools the agents use: PDF text and hidden-text reader, local vision
 duplicate ledger, evidence highlighter, document request drafting, CSV/JSON export. FastAPI server (`server.py`),
 SQLite store (`store/vigil.db`), vanilla JS cockpit and client portal (`web/`).
 
+### Project layout
+```
+server.py              FastAPI app: pages, API, the human gates
+vigil/
+  agents.py            intake, extraction, preparer, assistants
+  sentinel.py          prompt-injection screening by a second model family
+  council.py           three-model review council (advisory)
+  workflow.py          policy in code: what may happen next, who must sign
+  rules.py             VAT, totals, rates, duplicates, periods, in plain code
+  masking.py           names, tax IDs, RIB, phones -> tokens before any text model
+  security.py          hidden text and injection patterns
+  audit.py             SHA-256 hash-chained audit log and anchor
+  access.py            login per space, local-only actions, remote access gate
+  evaluate.py          the 30-invoice evaluation (python -m vigil.evaluate)
+web/                   cockpit (index.html, app.js), client space (portal.html), bundled fonts
+data/                  generator, demo documents, labelled evaluation set
+scripts/               warm-up, pre-submission checks, screenshots, demo recording
+tests/                 workflow, gates and login tests (pytest)
+docs/                  slides, pitch script, jury Q&A, export contract, impact protocol
+```
+
 ## AI services used
 | Model | Role | Where it runs |
 |---|---|---|
@@ -75,7 +140,7 @@ SQLite store (`store/vigil.db`), vanilla JS cockpit and client portal (`web/`).
 web pages load nothing from the internet. Two exceptions you choose explicitly: (1) if `LLM_BASE_URL` points to a cloud
 endpoint, masked text goes to that provider; (2) if you open the portal through a Cloudflare tunnel, every page and
 upload passes through Cloudflare, which terminates TLS, so Cloudflare can technically see that traffic. The demo uses
-the tunnel only with access codes on, and only for the phone step.
+the tunnel only with the login on, and only for the phone step.
 
 ## How data is protected
 - **Masking before text models**: client and supplier names, tax IDs (matricule fiscal), bank details, phones and e-mails
@@ -85,8 +150,8 @@ the tunnel only with access codes on, and only for the phone step.
   document text, extractions, decisions, audit log, model answer cache) and the uploaded files. Nothing is encrypted at
   rest: protection relies on the laptop's own disk and account security.
 - **Not protected, stated plainly**: photos and scanned pages are sent unmasked to the local vision model, and their
-  transcriptions (with real identifiers) are kept in the answer cache, on the laptop. In demo mode there is no login
-  (access codes off), which is why the server only accepts connections from the laptop itself. Destructive actions
+  transcriptions (with real identifiers) are kept in the answer cache, on the laptop. Without a login configured, the
+  server only accepts connections from the laptop itself. Destructive actions
   (reset, cache clear, tamper tests, evaluation run) and "show identifiers" are refused for any remote caller.
 - **Untrusted content**: every document, request, chat message and client question is screened for prompt injection
   (code patterns; documents and requests also by a sentinel model of another family). A hit quarantines the item.
