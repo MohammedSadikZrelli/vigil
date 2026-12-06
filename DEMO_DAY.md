@@ -33,10 +33,10 @@ the fallbacks.
 | Time | Part | Screen |
 |---|---|---|
 | 0:00–1:10 | Title, problem, what Vigil does | slides 1–3 |
-| 1:10–5:10 | Live demo | slide 4, then laptop tabs 1 and 2 |
-| 5:10–6:30 | Two screens, two logins; agentic design | slides 5, 6 |
-| 6:30–7:25 | Messy documents; measured impact | slides 7, 8 |
-| 7:25–8:00 | Pilot and close | slide 9 |
+| 1:10–5:10 | Live demo, no slide | laptop tabs 1 and 2 (deck stays on slide 3) |
+| 5:10–6:30 | Two screens, two logins; agentic design | slides 4, 5 |
+| 6:30–7:25 | Messy documents; measured impact | slides 6, 7 |
+| 7:25–8:00 | Pilot and close; thank you to the jury | slides 8, 9 |
 
 ### 0:00–1:10 Problem and task
 Say: "Every month, before the 28th, a firm collects each client's invoices by email, WhatsApp and photo, types them,
@@ -71,12 +71,12 @@ enregistrée'. A new document runs live and takes 2 to 5 minutes."
 7. **(5:00–5:30) Audit.** Journal d’audit > **Vérifier la chaîne**: valid, "conforme à l’ancre locale".
    **Altérer cet enregistrement** > Vérifier: invalid, record named. Say: "local anchor, not an external one".
 
-### 7:00–7:25 Measured impact (slide 8)
+### 7:00–7:25 Measured impact (slide 7)
 Only numbers from `docs/IMPACT_MEASURE.md`. If the table is not filled: "We have not timed it yet on real files; here is
 the protocol and what we measured on three demo cases: [TO MEASURE]." Evaluation: "on our own 30 synthetic invoices,
 also used for tuning, the code checks catch 12 of 12 seeded errors with no false alarm on 18 clean ones."
 
-### 5:10–5:55 Confidentiality, validation (slide 5), pilot (slide 9)
+### 5:10–5:55 Confidentiality, validation (slide 4), pilot (slide 8)
 "The four models run on this laptop; names, tax IDs and bank details become tokens before any text model call. Photos
 are read unmasked by the local vision model. Four gates need a named accountant: document request, decision, send,
 export. The agent never sends, signs or exports. A pilot needs logins, a data agreement, encrypted storage and a

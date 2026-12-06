@@ -250,7 +250,7 @@ body.hp #help{display:flex}
 </section>
 
 <!-- 3 -->
-<section class="slide" data-sec="25" data-title="Vigil runs the process">
+<section class="slide" data-sec="265" data-title="Vigil runs the process, then live demo">
   <div class="kicker">What Vigil does · processes P1 to P5 of the mission file, end to end</div>
   <h1>Vigil runs the process up to the signature, then stops</h1>
   <div class="flow">
@@ -267,29 +267,7 @@ body.hp #help{display:flex}
   </div>
   <div class="legend"><span><i style="background:#9ca3af"></i>The agents</span><span><i style="background:var(--acc)"></i>A named accountant, enforced by the server</span></div>
   <p class="lead" style="margin-top:72px;font-size:38px;color:var(--ink);max-width:1400px">The agent can never sign, send or export. An edit after the signature voids it</p>
-  <aside class="notes">Vigil runs it, from the client's request to a file ready to sign: it reads the request, checks the documents, asks the client for what is missing, extracts every figure with its source, recomputes it in code and drafts the reply. Then it stops. Four gates need a named accountant. Let me show you.</aside>
-</section>
-
-<!-- 4 -->
-<section class="slide s4" data-sec="240" data-title="Live demo">
-  <div class="kicker">Live demo · requests A, B, D, C</div>
-  <div class="cols" style="grid-template-columns:640px 1fr;gap:56px">
-    <div>
-      <h1 style="font-size:60px">What to watch for</h1>
-      <div class="rows">
-        <div class="r"><span class="n">01</span><span>The agent pauses when a document is missing</span></div>
-        <div class="r"><span class="n">02</span><span>The code rechecks every figure the model reads</span></div>
-        <div class="r"><span class="n">03</span><span>Every figure points to its source</span></div>
-        <div class="r"><span class="n">04</span><span>Nothing leaves before a signature</span></div>
-        <div class="r"><span class="n">05</span><span>A document that gives orders is set aside</span></div>
-        <div class="r"><span class="n">06</span><span>French, Arabic or English, same process</span></div>
-        <div class="r"><span class="n">07</span><span>The audit log notices an edit</span></div>
-      </div>
-    </div>
-    <div class="shot" style="margin-top:8px"><img src="img/missing.png" alt="The agent paused: sales summary missing, request drafted"></div>
-  </div>
-  <div class="foot"><span>Model answers replayed from a recorded run on this laptop · a new document runs live in 2 to 5 minutes</span><span></span></div>
-  <aside class="notes" data-html="1"><table>
+  <aside class="notes" data-html="1"><p>Vigil runs it, from the client's request to a file ready to sign: it reads the request, checks the documents, asks the client for what is missing, extracts every figure with its source, recomputes it in code and drafts the reply. Then it stops. Four gates need a named accountant. Let me show you.</p><p><b>Switch to the laptop: live demo, 4:00. Back to the slides after the audit log.</b></p><table>
 <tr><td>1:10</td><td>A > Recevoir. "A client asks for her November VAT return… answers recorded on this laptop and replayed; a new document runs live in two to five minutes."</td></tr>
 <tr><td>1:30</td><td>Pause. "Names and tax IDs become tokens. The sales summary is missing: the agent pauses and drafts a request."</td></tr>
 <tr><td>1:45</td><td>Signer et envoyer > Simuler la réponse. "It goes out only because I sign it. The agent resumes by itself."</td></tr>
@@ -308,7 +286,7 @@ body.hp #help{display:flex}
 </table></aside>
 </section>
 
-<!-- 5 features -->
+<!-- 4 features -->
 <section class="slide s5f" data-sec="45" data-title="Two screens">
   <div class="kicker">What the firm gets</div>
   <div class="cols" style="grid-template-columns:400px 1fr;gap:80px">
@@ -395,7 +373,7 @@ If it is not filled: "Time saved we have not measured yet, so we do not quote a 
 </section>
 
 <!-- 9 -->
-<section class="slide" data-sec="35" data-title="Pilot, then close">
+<section class="slide" data-sec="30" data-title="Pilot, then close">
   <div class="kicker">Next: a pilot in one firm</div>
   <div class="checks">
     <div><span class="n">01</span>An account per accountant, from the firm's directory</div>
@@ -407,7 +385,18 @@ If it is not filled: "Time saved we have not measured yet, so we do not quote a 
   </div>
   <div class="pitch">Vigil prepares, challenges and protects. <em>The accountant decides.</em></div>
   <div style="margin-top:48px;display:flex;gap:40px;align-items:center"><span class="stamp mv" style="font-size:26px;--d:2.1s">Visé · EC</span><span class="mono muted" style="font-size:22px">Team Ledgerline · github.com/MohammedSadikZrelli/vigil</span></div>
-  <aside class="notes">To pilot this in a firm we need an account for every accountant from the firm's directory, a data agreement, encrypted storage, OCR measured on real scans, a held-out test set and a connector to the firm's software. Vigil prepares, challenges and protects. The accountant decides. Thank you.</aside>
+  <aside class="notes">To pilot this in a firm we need an account for every accountant from the firm's directory, a data agreement, encrypted storage, OCR measured on real scans, a held-out test set and a connector to the firm's software. Vigil prepares, challenges and protects. The accountant decides.</aside>
+</section>
+
+<!-- 9 thank you -->
+<section class="slide" data-sec="5" data-title="Thank you">
+  <div style="height:100%;display:flex;flex-direction:column;justify-content:center">
+    <div class="kicker">Insight 2.0 · Team Ledgerline</div>
+    <h1 style="font-size:150px;line-height:1;margin:0 0 40px">Thank you</h1>
+    <p class="lead" style="font-size:40px;max-width:1300px;margin:0 0 56px">Thank you to the members of the jury for your attention. We are happy to take your questions</p>
+    <div style="display:flex;gap:40px;align-items:center"><span class="stamp mv" style="font-size:26px;--d:1.2s">Visé · EC</span><span class="mono muted" style="font-size:24px">Vigil · github.com/MohammedSadikZrelli/vigil</span></div>
+  </div>
+  <aside class="notes">Thank you to the members of the jury for your attention. We are happy to take your questions.</aside>
 </section>
 
 <div id="prog"><i></i></div>

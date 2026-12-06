@@ -12,12 +12,13 @@ the same budgets.
 | 0:00–0:15 | 1 | Who we are, the one-line idea | 35 |
 | 0:15–0:45 | 2 | The problem | 60 |
 | 0:45–1:10 | 3 | What Vigil does, the four human gates | 55 |
-| 1:10–5:10 | 4 | Live demo (Driver clicks, Speaker narrates) | — |
-| 5:10–5:55 | 5 | Two screens, two logins; confidentiality | 95 |
-| 5:55–6:30 | 6 | Agentic design | 62 |
-| 6:30–7:00 | 7 | Technical quality and bad documents | 48 |
-| 7:00–7:25 | 8 | Measured impact | 40 |
-| 7:25–8:00 | 9 | Pilot plan and close | 45 |
+| 1:10–5:10 | — | Live demo on the laptop, no slide (Driver clicks, Speaker narrates) | — |
+| 5:10–5:55 | 4 | Two screens, two logins; confidentiality | 95 |
+| 5:55–6:30 | 5 | Agentic design | 62 |
+| 6:30–7:00 | 6 | Technical quality and bad documents | 48 |
+| 7:00–7:25 | 7 | Measured impact | 40 |
+| 7:25–7:55 | 8 | Pilot plan and close | 40 |
+| 7:55–8:00 | 9 | Thank you to the jury, questions | 20 |
 
 Never say: "never leaves the machine" (without the tunnel caveat), "encrypted", "compliant", "100% accurate", a time
 saving that is not in `docs/IMPACT_MEASURE.md`.
@@ -33,7 +34,8 @@ Every month, before the twenty-eighth, a firm prepares every client's VAT return
 ## Slide 3 · Vigil runs the process (0:45–1:10)
 Vigil runs it, from the client's request to a file ready to sign: it reads the request, checks the documents, asks the client for what is missing, extracts every figure with its source, recomputes it in code and drafts the reply. Then it stops. Four gates need a named accountant. Let me show you.
 
-## Slide 4 · Live demo (1:10–5:10)
+## Live demo on the laptop, no slide (1:10–5:10)
+At the end of slide 3, switch to the laptop (Alt+Tab). The deck stays on slide 3; the rehearsal clock budgets the demo there.
 Before the pitch: **Réinitialiser la démo**, tab 1 `localhost:8000/cabinet`, tab 2 `localhost:8000/client`.
 Order is fixed: A, B, D, C (the recorded answers follow it). If a spinner runs over 10 seconds: say the disclosure
 sentence again and move on, or switch to the backup video.
@@ -54,20 +56,20 @@ sentence again and move on, or switch to the backup video.
 | 4:05 | Demande D > **Recevoir** | "Here the instruction is polite, no keyword. A second model family, the security sentinel, quotes the sentence." |
 | 4:25 | Demande C > **Recevoir** | "A question in Arabic gets an answer in Arabic, and no tax advice from the AI." |
 | 4:40 | Journal d’audit > **Vérifier la chaîne** > **Altérer cet enregistrement** > **Vérifier la chaîne** | "Every step is in a hash-chained log. Someone edits a record directly in the database: verification names it. The anchor is local, not external." |
-| 5:10 | Back to the deck, slide 5 | — |
+| 5:10 | Back to the deck, slide 4 | — |
 
 Cut first if late: Demande C, then Demande D. Never cut A, the signature, or B.
 
-## Slide 5 · Two screens, two logins (5:10–5:55)
+## Slide 4 · Two screens, two logins (5:10–5:55)
 Two screens, each with its own login. The accountant signs in to the cockpit: the requests, what to sign first, the VAT workpaper with every source, the audit log. Every signature carries the signed-in accountant's name, not a typed one. Each client signs in to their own space on the phone, with a personal code from the firm: send a request or scan a page, see what is still expected, follow the status, read replies once they are signed. A client reaches only their own requests; the server refuses the rest. The models run on this laptop, and names, tax IDs and bank details become tokens before any text model sees them.
 
-## Slide 6 · Agentic design (5:55–6:30)
+## Slide 5 · Agentic design (5:55–6:30)
 It is not one prompt. Eight roles, each with one job and only the data it needs: intake, extraction, a security sentinel, rules in code, a preparer, a checker, a review council, and the accountant. Three model families check each other, so an error has to fool qwen, llama, mistral and the code. The agent plans, uses tools, pauses, resumes on its own and finishes.
 
-## Slide 7 · Built for messy documents (6:30–7:00)
+## Slide 6 · Built for messy documents (6:30–7:00)
 Bad documents do not crash the flow: unreadable, empty, duplicated or photographed files are flagged and wait. On our thirty synthetic invoices: twelve of twelve seeded errors caught, no false alarm, nine of nine hostile documents flagged. It is our own set, so it shows the method, not real-world accuracy.
 
-## Slide 8 · Measured impact (7:00–7:25)
+## Slide 7 · Measured impact (7:00–7:25)
 "We measured what we could measure honestly. On 30 test invoices, run twice from an empty cache: the code checks
 caught all 12 seeded errors, where the models alone caught 2. No clean invoice was wrongly flagged, all 90 fields were
 read correctly, and all 9 hostile documents were set aside. The test set is synthetic and in-sample: it shows the
@@ -76,8 +78,11 @@ If the time row is filled (`scripts\fill_impact.py`): "On three demo cases: by h
 [Y] minutes to the signature. Three cases, one person: an indication, not a study."
 If it is not filled: "Time saved we have not measured yet, so we do not quote a number."
 
-## Slide 9 · Pilot, then close (7:25–8:00)
-To pilot this in a firm we need an account for every accountant from the firm's directory, a data agreement, encrypted storage, OCR measured on real scans, a held-out test set and a connector to the firm's software. Vigil prepares, challenges and protects. The accountant decides. Thank you.
+## Slide 8 · Pilot, then close (7:25–7:55)
+To pilot this in a firm we need an account for every accountant from the firm's directory, a data agreement, encrypted storage, OCR measured on real scans, a held-out test set and a connector to the firm's software. Vigil prepares, challenges and protects. The accountant decides.
+
+## Slide 9 · Thank you (7:55–8:00)
+Thank you to the members of the jury for your attention. We are happy to take your questions.
 
 ---
 
