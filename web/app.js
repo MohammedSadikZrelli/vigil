@@ -1366,6 +1366,19 @@ async function renderSettings() {
     </div></div>`;
   bindLangs();
   $("#set-reviewer").oninput = (e) => { $("#reviewer").value = e.target.value; localStorage.setItem("reviewer", e.target.value); };
+  if (S.login) {
+    $("#set-reviewer").readOnly = true;
+    const codes = await api("/api/access/codes").catch(() => null);
+    if (codes && codes.login && S.page === "settings") {
+      const card = document.createElement("div");
+      card.className = "card pad";
+      card.innerHTML = `<div class="ch">${ic("shield")} Connexion<span class="meta">un compte par espace</span></div>
+        <div class="muted">Comptable : identifiant <span class="mono">${esc(codes.staff_user)}</span>, mot de passe dans le fichier .env. Chaque client se connecte à son seul espace avec son identifiant et son code personnel, à lui remettre</div>
+        <table class="t" style="margin-top:12px"><tr><th>Client</th><th>Identifiant</th><th>Code d’accès</th></tr>
+        ${codes.codes.map((c) => `<tr><td>${esc(S.reveal ? c.name : c.id)}</td><td class="mono">${esc(c.id)}</td><td class="mono">${esc(c.code)}</td></tr>`).join("")}</table>`;
+      document.querySelectorAll("#view .stack")[1].prepend(card);
+    }
+  }
   $("#go-audit").onclick = () => go("audit");
   $("#clear-cache").onclick = async () => {
     if (!confirm("Vider le cache ? Les demandes de démonstration seront recalculées par le modèle : environ 13 minutes au prochain passage du script de préchauffage.")) return;
@@ -1385,6 +1398,16 @@ function bindLangs() {
 bindLangs();
 if (localStorage.getItem("reviewer")) $("#reviewer").value = localStorage.getItem("reviewer");
 $("#reviewer").addEventListener("input", (e) => localStorage.setItem("reviewer", e.target.value));
+// Login on: the name on every visa is the signed-in accountant's, set by the server, not typed here
+api("/api/me").then((m) => {
+  S.login = m.login ? m : null;
+  if (!m.login || !m.name) return;
+  const r = $("#reviewer"); r.value = m.name; r.readOnly = true; r.title = "Comptable connecté";
+  const out = document.createElement("a");
+  out.className = "navitem"; out.href = "/logout?space=cabinet"; out.style.textDecoration = "none";
+  out.innerHTML = ic("arrowRight") + "Se déconnecter";
+  $("#btn-reset").after(out);
+}).catch(() => {});
 
 /* ------------------------------------------------------------------ boot */
 (async () => {

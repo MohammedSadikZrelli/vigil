@@ -91,7 +91,7 @@ def demo_replay():
     and count live model calls. The real store is never written."""
     tmp = Path(tempfile.mkdtemp(prefix="vigil_preflight_"))
     shutil.copytree(ROOT / "store", tmp / "store", ignore=shutil.ignore_patterns("uploads", "exports"))
-    env = {**os.environ, "VIGIL_STORE": str(tmp / "store"), "PYTHONIOENCODING": "utf-8"}
+    env = {**os.environ, "VIGIL_STORE": str(tmp / "store"), "PYTHONIOENCODING": "utf-8", "VIGIL_STAFF_PASSWORD": ""}
     env.pop("VIGIL_PUBLIC", None)
     code = ("import uvicorn, server; uvicorn.run(server.app, host='127.0.0.1', port=8011, log_level='warning')")
     srv = subprocess.Popen([PY, "-c", code], cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

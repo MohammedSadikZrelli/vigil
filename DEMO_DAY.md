@@ -10,13 +10,18 @@ Pitch 8 min + 4 min questions. Slides: `docs/slides.pdf` (USB key + laptop). Q&A
    .venv\Scripts\python server.py
    ```
    A warning about a model, numpy or cloudflared is printed in plain words if something is wrong.
-4. Warm the answer cache, then rehearse the whole sequence below once, **including the photo** (step 6, about 3 min
-   the first time: the photo is not covered by `warmup.py`), then click **Réinitialiser la démo**:
+4. The answer cache is already warm (`preflight.py` reports 0 live model calls). Only if a prompt or model changed:
+   `warmup.py` does not sign in, so run that server once with the login off, then restart normally:
    ```powershell
-   .venv\Scripts\python scripts\warmup.py
+   $env:VIGIL_STAFF_PASSWORD=''; .venv\Scripts\python server.py      # window 1, login off for the warm-up only
+   .venv\Scripts\python scripts\warmup.py                             # window 2
    ```
+   Rehearse the whole sequence below once, **including the photo** (step 6), then click **Réinitialiser la démo**.
 5. Run `.venv\Scripts\python scripts\preflight.py`: it must end with READY (or only list items you accept).
-6. Edge, F11, zoom 100%: tab 1 http://localhost:8000/cabinet, tab 2 http://localhost:8000/client (Jasmin Textiles).
+6. Edge, F11, zoom 100%, and **sign in to both spaces before the pitch** (sessions last 12 hours):
+   - tab 1 http://localhost:8000/cabinet: identifiant `expert`, password `VIGIL_STAFF_PASSWORD` from `.env`
+   - tab 2 http://localhost:8000/client: identifiant `CL01` (Jasmin Textiles), code shown in **Paramètres > Connexion**
+   On stage, a one-line demo of the login: open a private window on /cabinet and show that it asks for a password.
 7. **No tunnel, no hotspot needed**: the client space is shown in tab 2 on the laptop. (Phone only if access codes are set
    in `.env` and the server is started with `VIGIL_PUBLIC=1`; otherwise remote requests are refused.)
 
@@ -29,9 +34,9 @@ the fallbacks.
 |---|---|---|
 | 0:00–1:10 | Title, problem, what Vigil does | slides 1–3 |
 | 1:10–5:10 | Live demo | slide 4, then laptop tabs 1 and 2 |
-| 5:10–6:55 | Two screens; agentic design; who can do what | slides 5, 6, 7 |
-| 6:55–7:35 | Messy documents; measured impact | slides 8, 9 |
-| 7:35–8:00 | Pilot and close | slide 10 |
+| 5:10–6:30 | Two screens, two logins; agentic design | slides 5, 6 |
+| 6:30–7:25 | Messy documents; measured impact | slides 7, 8 |
+| 7:25–8:00 | Pilot and close | slide 9 |
 
 ### 0:00–1:10 Problem and task
 Say: "Every month, before the 28th, a firm collects each client's invoices by email, WhatsApp and photo, types them,
@@ -66,18 +71,18 @@ enregistrée'. A new document runs live and takes 2 to 5 minutes."
 7. **(5:00–5:30) Audit.** Journal d’audit > **Vérifier la chaîne**: valid, "conforme à l’ancre locale".
    **Altérer cet enregistrement** > Vérifier: invalid, record named. Say: "local anchor, not an external one".
 
-### 7:15–7:35 Measured impact (slide 9)
+### 7:00–7:25 Measured impact (slide 8)
 Only numbers from `docs/IMPACT_MEASURE.md`. If the table is not filled: "We have not timed it yet on real files; here is
 the protocol and what we measured on three demo cases: [TO MEASURE]." Evaluation: "on our own 30 synthetic invoices,
 also used for tuning, the code checks catch 12 of 12 seeded errors with no false alarm on 18 clean ones."
 
-### 6:10–6:55 Confidentiality, validation (slide 7), pilot (slide 10)
+### 5:10–5:55 Confidentiality, validation (slide 5), pilot (slide 9)
 "The four models run on this laptop; names, tax IDs and bank details become tokens before any text model call. Photos
 are read unmasked by the local vision model. Four gates need a named accountant: document request, decision, send,
 export. The agent never sends, signs or exports. A pilot needs logins, a data agreement, encrypted storage and a
 held-out test set."
 
-### 7:30–8:00 Close
+### 7:25–8:00 Close
 "Vigil prepares, challenges and protects. The accountant decides. Thank you."
 
 ## Five most likely failures and the fallback

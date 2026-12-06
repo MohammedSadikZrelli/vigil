@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FILES = [ROOT / "server.py", *(ROOT / "vigil").glob("*.py"), *(ROOT / "scripts").glob("*.py"), ROOT / "data" / "generate.py"]
 # import name -> distribution name, where they differ
 DIST = {"PIL": "pillow", "dotenv": "python-dotenv", "multipart": "python-multipart", "rapidocr_onnxruntime": "rapidocr-onnxruntime"}
-DEV_ONLY = {"pytest"}
+DEV_ONLY = {"pytest", "playwright", "imageio_ffmpeg"}   # tests and the recording scripts: requirements-dev.txt
 LOCAL = {"vigil", "server"} | {p.stem for p in (ROOT / "scripts").glob("*.py")}
 
 

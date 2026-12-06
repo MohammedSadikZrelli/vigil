@@ -153,14 +153,60 @@ def portal():
 
 
 @app.get("/login", response_class=HTMLResponse)
-def login(next: str = "/"):
+def login(next: str = "", space: str = "cabinet"):
+    if access.LOGIN:
+        return access.space_login_page("client" if space == "client" else "staff", next)
     if not access.ENABLED:
         return RedirectResponse("/", 303)
-    return access.login_page(next)
+    return access.login_page(next or "/")
+
+
+@app.get("/logout")
+def logout(space: str = "cabinet"):
+    s = "client" if space == "client" else "staff"
+    resp = RedirectResponse(access.login_url(s, "/client" if s == "client" else "/cabinet"), 303)
+    resp.delete_cookie(access.SPACE_COOKIE[s])
+    if access.LOGIN:
+        audit.log(None, "client" if s == "client" else "accountant", "signed_out", {"space": s})
+    return resp
+
+
+@app.get("/api/me")
+def me(request: Request):
+    staff, client = getattr(request.state, "staff", None), getattr(request.state, "client", None)
+    return {"login": access.LOGIN, "name": staff, "client_id": client}
+
+
+@app.get("/api/access/codes")
+def access_codes(request: Request):
+    """The firm hands each client their personal code. Cockpit only, and only on the firm's computer."""
+    if not access.LOGIN:
+        return {"login": False, "codes": []}
+    if not access.is_local(request):
+        raise HTTPException(403, "Codes visibles seulement sur l’ordinateur du cabinet")
+    return {"login": True, "staff_user": access.STAFF_USER,
+            "codes": [{"id": c["id"], "name": c["name"], "code": access.client_code(c["id"])} for c in CLIENTS.values()]}
 
 
 @app.post("/api/login")
-def do_login(request: Request, code: str = Form(""), next: str = Form("/")):
+def do_login(request: Request, code: str = Form(""), next: str = Form("/"), user: str = Form(""),
+             password: str = Form(""), space: str = Form("staff")):
+    if access.LOGIN:
+        s = "client" if space == "client" else "staff"
+        if not access.check_login(s, user, password, {c["id"] for c in CLIENTS.values()}):
+            time.sleep(1)  # slows down guessing
+            audit.log(None, "system", "login_refused", {"space": s, "user_sha256": audit.sha256(user.strip().lower())})
+            return access.space_login_page(s, next, "Identifiant ou mot de passe incorrect", user)
+        subject = user.strip().upper() if s == "client" else access.STAFF_USER
+        default = "/client" if s == "client" else "/cabinet"
+        dest = next if next.startswith("/") and not next.startswith("//") and next != "/" else default
+        audit.log(None, "client" if s == "client" else "accountant", "signed_in",
+                  {"space": s, "who": subject if s == "client" else access.STAFF_NAME})
+        resp = RedirectResponse(dest, 303)
+        secure = (request.headers.get("x-forwarded-proto") or request.url.scheme) == "https"
+        resp.set_cookie(access.SPACE_COOKIE[s], access.session_token(s, subject), max_age=12 * 3600,
+                        httponly=True, samesite="lax", secure=secure)
+        return resp
     r = access.role_for_code(code)
     if not r:
         time.sleep(1)  # slows down guessing
@@ -201,8 +247,9 @@ def qr(request: Request):
 
 
 @app.get("/api/clients")
-def clients():
-    return list(CLIENTS.values())
+def clients(request: Request):
+    own = access.client_of(request)
+    return [c for c in CLIENTS.values() if not own or c["id"] == own]
 
 
 class NewClient(BaseModel):
@@ -217,9 +264,9 @@ class NewClient(BaseModel):
 
 
 @app.post("/api/clients")
-def create_client(body: NewClient):
+def create_client(request: Request, body: NewClient):
     try:
-        return clientsmod.create(body.reviewer, body.model_dump() if hasattr(body, "model_dump") else body.dict())
+        return clientsmod.create(access.staff_name(request, body.reviewer), body.model_dump() if hasattr(body, "model_dump") else body.dict())
     except clientsmod.ClientError as e:
         raise HTTPException(400, str(e))
 
@@ -243,9 +290,9 @@ def chat_get(client_id: str):
 
 
 @app.post("/api/chat/{client_id}")
-def chat_post(client_id: str, body: ChatIn):
+def chat_post(request: Request, client_id: str, body: ChatIn):
     try:
-        clientsmod.send(client_id, "accountant", body.reviewer, body.body)
+        clientsmod.send(client_id, "accountant", access.staff_name(request, body.reviewer), body.body)
     except clientsmod.ClientError as e:
         raise HTTPException(403, str(e))
     return {"ok": True}
@@ -288,8 +335,11 @@ def demo_receive(rid: str):
 
 
 @app.post("/api/cases")
-async def create_case(client_id: str = Form(...), text: str = Form(""), channel: str = Form("portal"),
+async def create_case(request: Request, client_id: str = Form(...), text: str = Form(""), channel: str = Form("portal"),
                       files: Optional[List[UploadFile]] = File(None)):
+    own = access.client_of(request)
+    if own and client_id != own:
+        raise HTTPException(403, "Cet espace appartient à un autre client.")
     if client_id not in CLIENTS:
         raise HTTPException(400, "unknown client")
     if not text.strip() and not files:
@@ -423,8 +473,8 @@ class DocReq(BaseModel):
 
 
 @app.post("/api/cases/{cid}/doc-request/approve")
-def approve_doc_request(cid: str, body: DocReq):
-    policy(wf.approve_doc_request, cid, body.reviewer, body.message)
+def approve_doc_request(request: Request, cid: str, body: DocReq):
+    policy(wf.approve_doc_request, cid, access.staff_name(request, body.reviewer), body.message)
     return {"ok": True}
 
 
@@ -436,8 +486,8 @@ class Decision(BaseModel):
 
 
 @app.post("/api/cases/{cid}/decide")
-def decide(cid: str, body: Decision):
-    policy(wf.decide, cid, body.reviewer, body.decision, body.rationale, body.reply)
+def decide(request: Request, cid: str, body: Decision):
+    policy(wf.decide, cid, access.staff_name(request, body.reviewer), body.decision, body.rationale, body.reply)
     return {"ok": True}
 
 
@@ -446,8 +496,8 @@ class Actor(BaseModel):
 
 
 @app.post("/api/cases/{cid}/send")
-def send(cid: str, body: Actor):
-    policy(wf.send_reply, cid, body.reviewer)
+def send(request: Request, cid: str, body: Actor):
+    policy(wf.send_reply, cid, access.staff_name(request, body.reviewer))
     return {"ok": True}
 
 
@@ -457,20 +507,20 @@ class StaffMsg(BaseModel):
 
 
 @app.post("/api/cases/{cid}/message")
-def staff_message(cid: str, body: StaffMsg):
-    policy(wf.accountant_message, cid, body.reviewer, body.body)
+def staff_message(request: Request, cid: str, body: StaffMsg):
+    policy(wf.accountant_message, cid, access.staff_name(request, body.reviewer), body.body)
     return {"ok": True}
 
 
 @app.post("/api/cases/{cid}/export")
-def export(cid: str, body: Actor):
-    p = policy(wf.export, cid, body.reviewer)
+def export(request: Request, cid: str, body: Actor):
+    p = policy(wf.export, cid, access.staff_name(request, body.reviewer))
     return {"ok": True, "file": p.name}
 
 
 @app.post("/api/cases/{cid}/export-csv")
-def export_csv(cid: str, body: Actor):
-    p = policy(wf.export_csv, cid, body.reviewer)
+def export_csv(request: Request, cid: str, body: Actor):
+    p = policy(wf.export_csv, cid, access.staff_name(request, body.reviewer))
     return {"ok": True, "file": p.name}
 
 

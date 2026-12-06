@@ -13,12 +13,11 @@ the same budgets.
 | 0:15–0:45 | 2 | The problem | 60 |
 | 0:45–1:10 | 3 | What Vigil does, the four human gates | 55 |
 | 1:10–5:10 | 4 | Live demo (Driver clicks, Speaker narrates) | — |
-| 5:10–5:40 | 5 | Two screens: the cockpit and the client space | 65 |
-| 5:40–6:10 | 6 | Agentic design | 62 |
-| 6:10–6:55 | 7 | Who can do what: confidentiality and human validation | 100 |
-| 6:55–7:15 | 8 | Technical quality and bad documents | 48 |
-| 7:15–7:35 | 9 | Measured impact | 40 |
-| 7:35–8:00 | 10 | Pilot plan and close | 42 |
+| 5:10–5:55 | 5 | Two screens, two logins; confidentiality | 95 |
+| 5:55–6:30 | 6 | Agentic design | 62 |
+| 6:30–7:00 | 7 | Technical quality and bad documents | 48 |
+| 7:00–7:25 | 8 | Measured impact | 40 |
+| 7:25–8:00 | 9 | Pilot plan and close | 45 |
 
 Never say: "never leaves the machine" (without the tunnel caveat), "encrypted", "compliant", "100% accurate", a time
 saving that is not in `docs/IMPACT_MEASURE.md`.
@@ -59,26 +58,23 @@ sentence again and move on, or switch to the backup video.
 
 Cut first if late: Demande C, then Demande D. Never cut A, the signature, or B.
 
-## Slide 5 · Two screens (5:10–5:40)
-What you just saw is two screens. The accountant's cockpit: the requests, what to sign first, the VAT workpaper with every source, the audit log, and an evaluation page that reruns our test set. And the client's own space, on the phone: send a request or scan a page, see what is still expected, follow the status, and read replies only once they are signed. French, Arabic and English.
+## Slide 5 · Two screens, two logins (5:10–5:55)
+Two screens, each with its own login. The accountant signs in to the cockpit: the requests, what to sign first, the VAT workpaper with every source, the audit log. Every signature carries the signed-in accountant's name, not a typed one. Each client signs in to their own space on the phone, with a personal code from the firm: send a request or scan a page, see what is still expected, follow the status, read replies once they are signed. A client reaches only their own requests; the server refuses the rest. The models run on this laptop, and names, tax IDs and bank details become tokens before any text model sees them.
 
-## Slide 6 · Agentic design (5:40–6:10)
+## Slide 6 · Agentic design (5:55–6:30)
 It is not one prompt. Eight roles, each with one job and only the data it needs: intake, extraction, a security sentinel, rules in code, a preparer, a checker, a review council, and the accountant. Three model families check each other, so an error has to fool qwen, llama, mistral and the code. The agent plans, uses tools, pauses, resumes on its own and finishes.
 
-## Slide 7 · Who can do what (6:10–6:55)
-You will ask two things. Can a client open the accountant's page? No. There are two roles, and the server refuses every cockpit page to a client code; it does not just hide a menu. Can an accountant misuse a client's request? Not silently. Every decision carries a name and a reason, the signature covers one exact version, a change afterwards voids it, and the hash-chained log names any edited record. The data stays on this laptop, under tokens. What we do not claim yet: one shared client code in this demo, and viewing real identities is not logged. The pilot gives every person a login.
-
-## Slide 8 · Built for messy documents (6:55–7:15)
+## Slide 7 · Built for messy documents (6:30–7:00)
 Bad documents do not crash the flow: unreadable, empty, duplicated or photographed files are flagged and wait. On our thirty synthetic invoices: twelve of twelve seeded errors caught, no false alarm, nine of nine hostile documents flagged. It is our own set, so it shows the method, not real-world accuracy.
 
-## Slide 9 · Measured impact (7:15–7:35)
+## Slide 8 · Measured impact (7:00–7:25)
 If `docs/IMPACT_MEASURE.md` is filled: "We timed three demo cases. By hand, a median of [X] minutes per file. With
 Vigil, [Y] minutes of review and signature. Three cases, one person: an indication, not a study."
 If it is not filled: "We have not timed it on real files yet. This is the protocol we will use, and we will not quote a
 number before we have measured it."
 
-## Slide 10 · Pilot, then close (7:35–8:00)
-To pilot this in a firm we need logins per accountant, a data agreement, encrypted storage, OCR measured on real scans, a held-out test set and a connector to the firm's software. Vigil prepares, challenges and protects. The accountant decides. Thank you.
+## Slide 9 · Pilot, then close (7:25–8:00)
+To pilot this in a firm we need an account for every accountant from the firm's directory, a data agreement, encrypted storage, OCR measured on real scans, a held-out test set and a connector to the firm's software. Vigil prepares, challenges and protects. The accountant decides. Thank you.
 
 ---
 
@@ -91,15 +87,15 @@ would." The deck's **Q** mode drills these at random with a 40-second clock.
 3. **Where does a human approve?** Four server-enforced gates: document request, decision, sending, export. The agent can never sign, send or export. An edit after signature voids the signature.
 4. **How do you protect data?** Four local models, no external API. Identifiers become tokens before any text model call. Limits we state: photos are read unmasked locally, no encryption at rest yet.
 5. **What data did you test on?** Synthetic only: 30 invoices, 12 of 12 seeded errors caught, no false alarm on 18 clean ones. Nine hostile documents, all flagged. In-sample, so it shows the method, not accuracy on unseen documents.
-6. **What does a pilot need?** Logins per accountant, a data agreement, encrypted storage, OCR on real scans, a held-out test set, a connector. Then a time study before any claim.
+6. **What does a pilot need?** An account per accountant from the firm's directory, a data agreement, encrypted storage, OCR on real scans, a held-out test set, a connector. Then a time study before any claim.
 7. **What if the checker is wrong?** The arithmetic is recomputed in code, which does not guess. The checker and the council can only object, never approve. A false objection costs a written review, not a wrong filing.
 8. **Who is liable?** The accountant who signs, as today. Every decision records the reviewer, the reason and the fingerprint of the exact version signed. Vigil prepares; it does not certify.
 9. **Why local models?** Client financial data is confidential and often cannot go to a third-party API. Local models keep working offline. We put code around the smaller models: recomputation, quote checks, a second model family.
 10. **Is 12 of 12 on unseen data?** No. Our generator made those invoices and we tuned on them. Measuring on unseen real documents is step five of the pilot.
 11. **What does the council do?** Three reviewers on three model families vote, then review each other anonymously. It is advisory: a split vote forces a written rationale. It cannot approve, send or export.
 12. **How does it connect to accounting software?** After signature: CSV for Excel, one line per invoice, or JSON with source quotes and the signed hash. Both are refused if the workpaper changed. No direct connector yet.
-13. **Can a client open the accountant's page?** No: there are two roles, and the server refuses every cockpit page and API to a client code; it does not just hide a menu. From outside the firm, access is off unless codes are set, and reset, tamper tests and real identities work only on the firm's computer. Said first: one shared client code in this demo; a pilot gives each client a login.
-14. **What if an accountant misuses a client's request?** Not silently: every decision carries a name and, at level 3, a written reason, and the signature covers one exact version. A change afterwards voids it and blocks the export, a reply goes out once, and the hash chain names an edited record; the client sees the status and the signed reply. Limit: viewing real identities is not logged yet; the pilot adds a login per accountant.
+13. **Can a client open the accountant's page?** No. Each screen has its own login: the cockpit needs the accountant's session, and the server refuses every cockpit page and API without it; it does not just hide a menu. Each client signs in with their own code and reaches only their own requests: another client's space returns 403. Reset, tamper tests and real identities work only on the firm's computer.
+14. **What if an accountant misuses a client's request?** Not silently: the name on every signature comes from the login, with a written reason at level 3, and the signature covers one exact version. A change afterwards voids it and blocks the export, a reply goes out once, and the hash chain names an edited record; the client sees the status and the signed reply. Limits: one accountant account today, and viewing real identities is not logged yet.
 15. **How is it built?** A FastAPI server on this laptop with two web screens, the cockpit and the client space. Four local models through Ollama, the rules in code, a SQLite store. Audit: a hash chain plus a local anchor that catches deleted records.
 
 ## Training plan (before 10:00)

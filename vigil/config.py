@@ -30,6 +30,11 @@ OFFLINE = os.getenv("VIGIL_OFFLINE", "0") == "1"
 # Empty = no login (local use). The staff code opens everything; the portal code opens only the client portal.
 ACCESS_CODE = os.getenv("VIGIL_ACCESS_CODE", "").strip()
 PORTAL_CODE = os.getenv("VIGIL_PORTAL_CODE", "").strip()
+# Login per space: the accountant signs in to the cockpit, each client to their own space (see vigil/access.py).
+STAFF_PASSWORD = os.getenv("VIGIL_STAFF_PASSWORD", "").strip()      # empty: no login (tests, recording scripts)
+STAFF_USER = os.getenv("VIGIL_STAFF_USER", "expert").strip() or "expert"
+STAFF_NAME = os.getenv("VIGIL_STAFF_NAME", "Mme Expert-Comptable").strip() or "Mme Expert-Comptable"
+LOGIN_SECRET = os.getenv("VIGIL_LOGIN_SECRET", "").strip()
 
 STORE = Path(os.getenv("VIGIL_STORE") or ROOT / "store")   # the firm's controlled local store (tests use a temp dir)
 UPLOADS = STORE / "uploads"

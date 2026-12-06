@@ -189,7 +189,7 @@ def start_server(store):
         raise Abort(f"port {PORT} is busy: stop whatever uses it, or change PORT at the top of this script")
     finally:
         s.close()
-    env = {**os.environ, "VIGIL_STORE": str(store), "VIGIL_ACCESS_CODE": "", "VIGIL_PORTAL_CODE": "",
+    env = {**os.environ, "VIGIL_STORE": str(store), "VIGIL_ACCESS_CODE": "", "VIGIL_PORTAL_CODE": "", "VIGIL_STAFF_PASSWORD": "",
            "PYTHONIOENCODING": "utf-8"}
     env.pop("VIGIL_PUBLIC", None)
     code = f"import uvicorn, server; uvicorn.run(server.app, host='127.0.0.1', port={PORT}, log_level='warning')"

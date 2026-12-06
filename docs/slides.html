@@ -304,38 +304,38 @@ body.hp #help{display:flex}
 </section>
 
 <!-- 5 features -->
-<section class="slide s5f" data-sec="30" data-title="Two screens">
+<section class="slide s5f" data-sec="45" data-title="Two screens">
   <div class="kicker">What the firm gets</div>
   <div class="cols" style="grid-template-columns:400px 1fr;gap:80px">
     <div class="phone shot"><img src="img/portal.png" alt="The client space on a phone: requests, documents expected, signed replies"></div>
     <div>
-      <h1 style="font-size:60px;margin-bottom:28px">Two screens: the firm's cockpit, the client's space</h1>
+      <h1 style="font-size:60px;margin-bottom:28px">Two screens, two logins: the firm's cockpit, the client's space</h1>
       <div class="feat">
         <div class="fc">
-          <div class="fh">Accountant cockpit <span>on the firm's computer</span></div>
+          <div class="fh">Accountant cockpit <span>own login · on the firm's computer</span></div>
           <div class="fr"><b>Demandes clients</b>each request, from receipt to the signed reply</div>
           <div class="fr"><b>Centre d'approbation</b>what to sign first, most serious first</div>
           <div class="fr"><b>Feuille de TVA</b>every figure with its source and the code's check</div>
           <div class="fr"><b>Expliquer ce chiffre</b>the figure boxed on the original invoice</div>
           <div class="fr"><b>Journal d'audit</b>every step chained, verified in one click</div>
-          <div class="fr"><b>Évaluation</b>the 30-invoice test set, rerun on demand</div>
-        </div>
+                  </div>
         <div class="fc">
-          <div class="fh">Client space <span>phone or laptop</span></div>
+          <div class="fh">Client space <span>one login per client · phone or laptop</span></div>
           <div class="fr"><b>Nouvelle demande</b>a message, a PDF or a page scanned with the camera</div>
           <div class="fr"><b>À faire de votre côté</b>the documents still expected</div>
           <div class="fr"><b>Mes demandes</b>status and documents received, per request</div>
           <div class="fr"><b>Mon comptable</b>questions answered only after a signature</div>
           <div class="fr"><b>FR · AR · EN</b>in the cockpit and in the replies</div>
+          <div class="fr"><b>Se déconnecter</b>a client reaches only their own requests</div>
         </div>
       </div>
     </div>
   </div>
-  <aside class="notes">What you just saw is two screens. The accountant's cockpit: the requests, what to sign first, the VAT workpaper with every source, the audit log, and an evaluation page that reruns our test set. And the client's own space, on the phone: send a request or scan a page, see what is still expected, follow the status, and read replies only once they are signed. French, Arabic and English.</aside>
+  <aside class="notes">Two screens, each with its own login. The accountant signs in to the cockpit: the requests, what to sign first, the VAT workpaper with every source, the audit log. Every signature carries the signed-in accountant's name, not a typed one. Each client signs in to their own space on the phone, with a personal code from the firm: send a request or scan a page, see what is still expected, follow the status, read replies once they are signed. A client reaches only their own requests; the server refuses the rest. The models run on this laptop, and names, tax IDs and bank details become tokens before any text model sees them.</aside>
 </section>
 
 <!-- 6 -->
-<section class="slide" data-sec="30" data-title="Agentic design">
+<section class="slide" data-sec="35" data-title="Agentic design">
   <div class="kicker">Agentic design</div>
   <h1>Eight roles, three model families, <em>one human</em></h1>
   <div class="shot wipe" style="margin-top:16px"><img src="img/agents.png" alt="The agent team and the model behind each role"></div>
@@ -347,31 +347,8 @@ body.hp #help{display:flex}
   <aside class="notes">It is not one prompt. Eight roles, each with one job and only the data it needs: intake, extraction, a security sentinel, rules in code, a preparer, a checker, a review council, and the accountant. Three model families check each other, so an error has to fool qwen, llama, mistral and the code. The agent plans, uses tools, pauses, resumes on its own and finishes.</aside>
 </section>
 
-<!-- 7 access -->
-<section class="slide" data-sec="45" data-title="Who can do what">
-  <div class="kicker">Confidentiality and human validation</div>
-  <h1 style="font-size:60px;margin-bottom:28px">Each person reaches only their part. The server checks it</h1>
-  <div class="mx">
-    <div class="mh"><span></span><span>Client</span><span>Agent</span><span>Accountant</span></div>
-    <div class="mr"><span>Send a request, documents, a question</span><span class="y">own requests</span><span class="o">reads under tokens</span><span class="y">answers, signed</span></div>
-    <div class="mr"><span>Open the accountant's cockpit</span><span class="x">refused by the server</span><span class="o">no access</span><span class="y">yes</span></div>
-    <div class="mr"><span>See real names, tax IDs, bank details</span><span class="y">own data only</span><span class="x">tokens only</span><span class="y">on the firm's computer only</span></div>
-    <div class="mr"><span>Sign, send, export</span><span class="x">no</span><span class="x">never</span><span class="y">named, with a reason</span></div>
-    <div class="mr"><span>Change a figure after the signature</span><span class="x">no</span><span class="x">no</span><span class="w">voids the signature, export refused</span></div>
-    <div class="mr"><span>Erase or edit the trace</span><span class="x">no</span><span class="x">no</span><span class="x">no: the hash chain names the record</span></div>
-  </div>
-  <div class="four">
-    <div><b>Models on this laptop</b>no external API</div>
-    <div><b>Tokens first</b>names, tax IDs, bank details</div>
-    <div><b>Orders in documents</b>set aside, a person reviews</div>
-    <div><b>Outside access off</b>needs codes; reset and identities stay local</div>
-  </div>
-  <p class="muted" style="font-size:21px;margin:20px 0 0">Not claimed yet: one shared client code in the demo (a pilot gives each client and accountant a login) · showing real identities is not logged · photos are read unmasked by the local vision model · no encryption at rest</p>
-  <aside class="notes">You will ask two things. Can a client open the accountant's page? No. There are two roles, and the server refuses every cockpit page to a client code; it does not just hide a menu. Can an accountant misuse a client's request? Not silently. Every decision carries a name and a reason, the signature covers one exact version, a change afterwards voids it, and the hash-chained log names any edited record. The data stays on this laptop, under tokens. What we do not claim yet: one shared client code in this demo, and viewing real identities is not logged. The pilot gives every person a login.</aside>
-</section>
-
 <!-- 7 -->
-<section class="slide" data-sec="20" data-title="Built for messy documents">
+<section class="slide" data-sec="30" data-title="Built for messy documents">
   <div class="kicker">Technical quality</div>
   <div class="cols" style="grid-template-columns:1fr 600px;gap:72px">
     <div>
@@ -391,7 +368,7 @@ body.hp #help{display:flex}
 </section>
 
 <!-- 8 -->
-<section class="slide" data-sec="20" data-title="Measured impact">
+<section class="slide" data-sec="25" data-title="Measured impact">
   <div class="kicker">Impact</div>
   <h1>Measured, not estimated</h1>
   <div class="tiles">
@@ -410,10 +387,10 @@ If it is not filled: "We have not timed it on real files yet. This is the protoc
 </section>
 
 <!-- 9 -->
-<section class="slide" data-sec="25" data-title="Pilot, then close">
+<section class="slide" data-sec="35" data-title="Pilot, then close">
   <div class="kicker">Next: a pilot in one firm</div>
   <div class="checks">
-    <div><span class="n">01</span>Logins per accountant</div>
+    <div><span class="n">01</span>An account per accountant, from the firm's directory</div>
     <div><span class="n">02</span>A data processing agreement</div>
     <div><span class="n">03</span>Encrypted storage</div>
     <div><span class="n">04</span>OCR measured on the firm's scans</div>
@@ -422,7 +399,7 @@ If it is not filled: "We have not timed it on real files yet. This is the protoc
   </div>
   <div class="pitch">Vigil prepares, challenges and protects. <em>The accountant decides.</em></div>
   <div style="margin-top:48px;display:flex;gap:40px;align-items:center"><span class="stamp mv" style="font-size:26px;--d:2.1s">Visé · EC</span><span class="mono muted" style="font-size:22px">github.com/MohammedSadikZrelli/vigil</span></div>
-  <aside class="notes">To pilot this in a firm we need logins per accountant, a data agreement, encrypted storage, OCR measured on real scans, a held-out test set and a connector to the firm's software. Vigil prepares, challenges and protects. The accountant decides. Thank you.</aside>
+  <aside class="notes">To pilot this in a firm we need an account for every accountant from the firm's directory, a data agreement, encrypted storage, OCR measured on real scans, a held-out test set and a connector to the firm's software. Vigil prepares, challenges and protects. The accountant decides. Thank you.</aside>
 </section>
 
 <div id="prog"><i></i></div>
@@ -591,14 +568,14 @@ const QA = [
   ["Where does a human approve, and what can the agent never do?", ["Four server gates: document request, decision, sending, export", "The agent can never sign, send or export", "An edit after the signature voids it: export refused, back to review"]],
   ["How do you protect client data?", ["Four local models, no external API", "Names, tax IDs, bank details become tokens before any text model", "We say it: photos read unmasked locally, no encryption at rest yet"]],
   ["What data did you test it on?", ["Synthetic only: 30 invoices, 12 of 12 seeded errors, 0 false alarms on 18 clean", "9 hostile documents, all flagged", "In-sample: shows the method, not accuracy on unseen documents"]],
-  ["What would a pilot in a real firm need?", ["Logins per accountant, a data agreement, encrypted storage", "OCR measured on real scans, a held-out test set, a connector", "Then a time study before any claim of time saved"]],
+  ["What would a pilot in a real firm need?", ["An account per accountant from the firm's directory, a data agreement, encrypted storage", "OCR measured on real scans, a held-out test set, a connector", "Then a time study before any claim of time saved"]],
   ["What if the checker is wrong?", ["The arithmetic is recomputed in code, which does not guess", "Checker and council can only object, never approve", "A false objection costs a written review, not a wrong filing"]],
   ["Who is liable?", ["The accountant who signs, as today", "Each decision records the reviewer, the reason and the fingerprint of the version signed", "Vigil prepares; it does not certify"]],
   ["Why local models and not an API?", ["Financial data is confidential; many firms cannot send it to a third party", "Works offline on one laptop with a 6 GB GPU", "Smaller models, so code around them: recomputation, quote checks, a second family"]],
   ["Is 12 out of 12 on unseen data?", ["No: our generator made those invoices and we tuned on them", "It shows the checks catch the error types we seeded", "Unseen real documents: step five of the pilot"]],
   ["What does the council do?", ["Three reviewers on qwen, llama and mistral vote, then review each other anonymously", "Advisory: a split vote forces a written rationale", "It cannot approve, send or export"]],
-  ["Can a client open the accountant's page?", ["No: two roles, and the server refuses every cockpit page and API to a client code; it does not just hide a menu", "From outside the firm, access is off unless codes are set; reset, tamper tests and real identities work only on the firm's computer", "Said first: one shared client code in the demo; a pilot gives each client their own login"]],
-  ["What if an accountant misuses a client's request?", ["No silent action: a name, and at level 3 a written reason, on every decision; the signature covers one exact version", "A change after signing voids it and blocks the export; a reply goes out once; the hash chain names an edited record", "The client sees the status and the signed reply. Limit: viewing real identities is not logged yet; logins per accountant in the pilot"]],
+  ["Can a client open the accountant's page?", ["No: each screen has its own login, and the server refuses every cockpit page and API without the accountant's session; it does not just hide a menu", "From outside the firm, access is off unless codes are set; reset, tamper tests and real identities work only on the firm's computer", "Each client signs in with their own code; a client session cannot open another client's space (403)"]],
+  ["What if an accountant misuses a client's request?", ["No silent action: a name, and at level 3 a written reason, on every decision; the signature covers one exact version", "A change after signing voids it and blocks the export; a reply goes out once; the hash chain names an edited record", "The name on the signature comes from the login, not a typed field. Limit: one accountant account today, and viewing real identities is not logged yet"]],
   ["How is it built?", ["A FastAPI server on this laptop and two web screens: the cockpit and the client space", "Four local models through Ollama, the rules in code, a SQLite store", "Audit: a hash chain plus a local anchor that catches deleted records"]],
   ["How does it connect to accounting software?", ["After signature: CSV, one line per invoice, or JSON with sources and the signed hash", "Both refused if the workpaper changed", "No direct connector or TEIF yet: mapped during the pilot"]],
 ];

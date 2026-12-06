@@ -12,6 +12,7 @@ _TMP = tempfile.mkdtemp(prefix="vigil_test_")
 os.environ["VIGIL_STORE"] = _TMP
 os.environ["VIGIL_OFFLINE"] = "1"
 os.environ.pop("VIGIL_PUBLIC", None)
+os.environ["VIGIL_STAFF_PASSWORD"] = ""      # login off for these tests; tests/test_login.py covers it
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 

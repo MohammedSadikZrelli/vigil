@@ -25,7 +25,7 @@ Four gates, each enforced by the server, not only by a button: signing a documen
 file (tier 3 needs a written rationale), sending the reply (once per decision), and exporting. The agent can never send
 anything to a client, sign, export, create a client, or keep a signature valid after the workpaper changes: an edit
 after signature sends the file back to review and the export is refused (409). Every gate refuses non-human names
-(`vigil/identity.py`). The name is typed, not authenticated: a pilot needs per-accountant logins.
+(`vigil/identity.py`). With the login on, the name comes from the accountant's session, not a typed field; a pilot needs one account per accountant.
 
 **4. How do you protect client data?**
 All four models run on this laptop through Ollama, and no external API is called. Before any text model call, names,

@@ -633,6 +633,13 @@ if (location.hash === "#chat") setTimeout(chatOpen, 300);
 
 /* ---------- start */
 async function load() {
+  const me = await (await fetch("/api/me")).json().catch(() => ({}));
+  if (me.login && me.client_id) {   // signed in as one client: that client's space only
+    $("#client").style.display = "none";
+    const out = document.querySelector('header a[href="/"]');
+    out.href = "/logout?space=client"; out.textContent = "Se déconnecter";
+    localStorage.setItem("vigil-client", me.client_id);
+  }
   CLIENTS = await (await fetch("/api/clients")).json();
   $("#client").innerHTML = CLIENTS.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
   const saved = localStorage.getItem("vigil-client"); if (saved && CLIENTS.some((c) => c.id === saved)) $("#client").value = saved;
